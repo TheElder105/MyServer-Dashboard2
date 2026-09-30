@@ -3,153 +3,740 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NitroServer | النسخة الكاملة</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <title>Xcube MC | سيرفر ماين كرافت العربي الأول</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <!-- Google Fonts: Cairo & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#030712',
+                        cardBg: 'rgba(17, 24, 39, 0.7)',
+                        accentNeon: '#00f0ff',
+                        accentPink: '#ff007a',
+                        accentPurple: '#8b5cf6',
+                        accentGreen: '#10b981',
+                        accentRed: '#ef4444'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'neon-glow': '0 0 25px rgba(0, 240, 255, 0.35)',
+                        'purple-glow': '0 0 25px rgba(139, 92, 246, 0.35)',
+                        'pink-glow': '0 0 25px rgba(255, 0, 122, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        :root {
-            --bg: #030508; --accent: #00d2ff; --pink: #ff007a;
-            --glass: rgba(255, 255, 255, 0.05); --danger: #ff4b2b; --success: #3fb950;
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
         }
-        body { background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; text-align: center; direction: rtl; }
-        .container { width: 90%; max-width: 1100px; margin: auto; }
-        
-        /* ستايل الزجاج */
-        .glass-card {
-            background: var(--glass); backdrop-filter: blur(15px);
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.25rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(0, 240, 255, 0.2);
+        }
+
+        .glass-input {
+            background: rgba(15, 23, 42, 0.8);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px; padding: 25px; margin: 15px; transition: 0.3s;
-        }
-        .glass-card:hover { border-color: var(--accent); }
-
-        /* الأزرار */
-        .btn {
-            background: linear-gradient(90deg, var(--accent), #0081ff);
-            border: none; padding: 12px 25px; border-radius: 12px;
-            font-weight: bold; cursor: pointer; color: black;
+            color: #fff;
+            transition: all 0.2s ease;
         }
 
-        /* نافذة تسجيل الدخول */
-        #loginModal {
-            display: none; position: fixed; top:0; left:0; width:100%; height:100%;
-            background: rgba(0,0,0,0.95); z-index: 9999; flex-direction: column; justify-content: center; align-items: center;
+        .glass-input:focus {
+            outline: none;
+            border-color: #00f0ff;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
         }
 
-        input, select, textarea {
-            width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px;
-            border: 1px solid #333; background: #000; color: white; box-sizing: border-box;
+        /* Glowing Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #00f0ff 0%, #8b5cf6 50%, #ff007a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        th { color: var(--accent); }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+
+        /* Toast Animation */
+        @keyframes slideIn {
+            from { transform: translateY(100%) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .toast-animate {
+            animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Grid Pattern Overlay */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
     </style>
 </head>
-<body>
+<body class="bg-grid min-h-screen flex flex-col justify-between selection:bg-accentNeon selection:text-black">
 
-    <header style="padding: 20px; border-bottom: 1px solid #222; backdrop-filter: blur(10px); position: sticky; top:0; z-index: 100;">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-            <div style="font-size: 24px; font-weight: bold;">NITRO<span style="color:var(--accent)">SERVER</span></div>
-            <button class="btn" id="loginBtn" onclick="openLogin()">تسجيل الدخول</button>
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-darkBg/80 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo with Xcube MC Identity -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-accentNeon via-accentPurple to-accentPink p-0.5 shadow-neon-glow group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-darkBg rounded-[10px] flex items-center justify-center">
+                        <i class="fa-solid fa-cube text-accentNeon text-2xl group-hover:rotate-12 transition-transform"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-black text-2xl tracking-wider font-outfit uppercase text-white">XCUBE <span class="text-accentNeon">MC</span></span>
+                    <span class="block text-[10px] text-gray-400 font-semibold tracking-widest -mt-1">ARAB MINECRAFT NETWORK</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm">
+                <a href="#hero" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-house text-xs"></i> الرئيسية</a>
+                <a href="#features" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-star text-xs"></i> المميزات</a>
+                <a href="#rules" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-book-bookmark text-xs"></i> القوانين</a>
+                <a href="#punishments" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-gavel text-xs"></i> العقوبات</a>
+                <a href="#forms" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-paper-plane text-xs"></i> التواصل</a>
+            </nav>
+
+            <!-- User Auth & Action Buttons -->
+            <div class="flex items-center gap-3">
+                <button id="authBtn" onclick="openLoginModal()" class="relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 bg-gradient-to-r from-accentPurple to-indigo-600 rounded-xl hover:shadow-purple-glow hover:scale-105 active:scale-95">
+                    <i class="fa-solid fa-user-astronaut ml-2"></i>
+                    <span id="authBtnText">تسجيل الدخول</span>
+                </button>
+
+                <a href="https://discord.gg" target="_blank" class="hidden sm:flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition-all" title="سيرفر الديسكورد">
+                    <i class="fa-brands fa-discord text-lg"></i>
+                </a>
+            </div>
         </div>
     </header>
 
-    <div class="container">
-        <div class="animate__animated animate__fadeIn">
-            <h1>أهلاً بك في عالم Nitro ⚔️</h1>
-            <div class="glass-card" onclick="copyIP()" style="display: inline-block; cursor: pointer; border-style: dashed;">
-                IP: <span style="color:var(--accent)">NitroServer-W4Kl.aternos.me:59841</span> 📋
+    <section id="hero" class="relative pt-12 pb-20 overflow-hidden">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accentNeon/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-[300px] h-[300px] bg-accentPurple/15 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-accentNeon mb-6 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-accentGreen animate-pulse"></span>
+                أقوى مجتمع Survival & Skyblock في عالم Minecraft 🎮
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                مرحباً بك في أسطورة <br>
+                <span class="gradient-text">عالم XCUBE MC</span> ⚔️
+            </h1>
+
+            <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                انضم الآن لمجتمع Xcube MC، واكتشف حروب الكلان، الاقتصاد المتطور، نظام حماية الأراضي الحديث، والعديد من الأفعال القتالية والمكافآت اليومية!
+            </p>
+
+            <!-- Dynamic Server IP Copy Card & Robust Live Status Block -->
+            <div class="max-w-2xl mx-auto glass-panel p-6 mb-8 border-accentNeon/20 hover:border-accentNeon/50 transition-all">
+                
+                <!-- Status Row -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-white/10 mb-4">
+                    <div class="text-right w-full sm:w-auto">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="statusIndicator" class="w-3 h-3 rounded-full bg-yellow-500 animate-ping"></span>
+                            <span id="statusText" class="text-xs font-bold text-yellow-400 uppercase tracking-wider">جاري جلب حالة السيرفر...</span>
+                        </div>
+                        <div class="text-xs text-gray-400 flex items-center gap-3">
+                            <span><i class="fa-solid fa-users text-accentNeon ml-1"></i> المتصلون: <strong id="playersCount" class="text-white font-bold">-- / --</strong></span>
+                            <span><i class="fa-solid fa-code-branch text-accentPurple ml-1"></i> الإصدار: <strong id="serverVersion" class="text-white font-bold">1.20.x</strong></span>
+                        </div>
+                    </div>
+
+                    <button onclick="refreshStatus()" class="text-xs text-gray-400 hover:text-accentNeon transition-colors flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                        <i class="fa-solid fa-rotate-right" id="refreshIcon"></i> تحديث الحالة
+                    </button>
+                </div>
+
+                <!-- Custom IP Input & Copy Box -->
+                <div class="flex flex-col sm:flex-row items-center gap-3">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-server absolute right-3 top-3.5 text-accentNeon text-sm"></i>
+                        <input type="text" id="customIpInput" value="XcubeMc.aternos.me:32455" class="w-full pr-9 pl-4 py-3 rounded-xl glass-input text-sm font-outfit text-accentNeon font-bold tracking-wide" placeholder="أدخل عنوان السيرفر">
+                    </div>
+
+                    <button onclick="copyServerIP()" class="w-full sm:w-auto whitespace-nowrap flex items-center justify-center gap-2 bg-gradient-to-r from-accentNeon to-blue-600 text-black font-extrabold px-6 py-3 rounded-xl shadow-neon-glow hover:scale-105 active:scale-95 transition-all group">
+                        <i class="fa-solid fa-copy text-base group-hover:rotate-12 transition-transform"></i>
+                        <span>نسخ الـ IP</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-4">
+                <a href="https://discord.gg" target="_blank" class="px-5 py-2.5 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-600 hover:text-white transition-all text-sm font-bold flex items-center gap-2">
+                    <i class="fa-brands fa-discord text-base"></i> سيرفر الديسكورد
+                </a>
+                <a href="https://t.me" target="_blank" class="px-5 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 hover:bg-sky-500 hover:text-white transition-all text-sm font-bold flex items-center gap-2">
+                    <i class="fa-brands fa-telegram text-base"></i> مجتمع التليجرام
+                </a>
             </div>
         </div>
+    </section>
 
-        <div class="grid">
-            <div class="glass-card"><h3>🛡️ حماية الأراضي</h3><p>احمِ تعبك وبناءك من أي مخرب.</p></div>
-            <div class="glass-card"><h3>💎 رتب أسطورية</h3><p>ترقى في السيرفر واحصل على مميزات خرافية.</p></div>
-            <div class="glass-card"><h3>💰 اقتصاد متطور</h3><p>تداول وبيع واشتري مع اللاعبين.</p></div>
+    <section id="features" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">لماذا تختار <span class="text-accentNeon">XCUBE MC</span>؟</h2>
+            <p class="text-gray-400 text-sm sm:text-base">مميزات فريدة تم تصميمها خصيصاً لتوفير أفضل تجربة لعب متكاملة بدون لاج</p>
         </div>
 
-        <div class="grid">
-            <div class="glass-card">
-                <h2 style="color:var(--danger)">🚫 البلاغات</h2>
-                <form action="https://formspree.io/f/xwvabozb" method="POST">
-                    <input type="text" name="name" placeholder="اسمك">
-                    <input type="text" name="bad_guy" placeholder="اسم المخالف">
-                    <select name="reason"><option>هاك</option><option>تخريب</option><option>سب</option></select>
-                    <button type="submit" class="btn" style="width: 100%; background: var(--danger); color:white;">إرسال البلاغ</button>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel p-6 relative overflow-hidden group">
+                <div class="w-14 h-14 rounded-2xl bg-accentNeon/10 border border-accentNeon/30 flex items-center justify-center text-accentNeon text-2xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">حماية الأراضي والتنزيلات</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    نظام حماية متقدم يسمح لك بتحديد أراضيك ومنع السرقة أو التخريب مع التحكم الكامل وصلاحيات الأعضاء.
+                </p>
+            </div>
+
+            <div class="glass-panel p-6 relative overflow-hidden group">
+                <div class="w-14 h-14 rounded-2xl bg-accentPurple/10 border border-accentPurple/30 flex items-center justify-center text-accentPurple text-2xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">رتب ومهمات أسطورية</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    تقدم في سيرفر Xcube MC وافتح رتب الملوك والفرسان، واستمتع بمكافآت يومية وتحديات متجددة.
+                </p>
+            </div>
+
+            <div class="glass-panel p-6 relative overflow-hidden group">
+                <div class="w-14 h-14 rounded-2xl bg-accentGreen/10 border border-accentGreen/30 flex items-center justify-center text-accentGreen text-2xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">اقتصاد ومزادات حية</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    نظام تجاري كامل يتضمن مزادات بين اللاعبين، متاجر فرعية، وإمكانية بيع وشراء الموارد بأمان.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="rules" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel p-8 relative">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8 border-b border-white/10 pb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
+                        <i class="fa-solid fa-scroll text-accentPink"></i> قوانين وشروط Xcube MC
+                    </h2>
+                    <p class="text-gray-400 text-sm mt-1">احرص على اتباع القوانين لتجنب العقوبات والحظر</p>
+                </div>
+                <span class="px-4 py-1.5 rounded-lg bg-accentPink/10 text-accentPink border border-accentPink/30 text-xs font-bold">
+                    تطبق القوانين على الجميع دون استثناء
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-black/30 p-4 rounded-xl border border-white/5 flex items-start gap-3">
+                    <span class="text-accentPink font-bold text-lg">01.</span>
+                    <p class="text-sm text-gray-300">يمنع استخدام الهاكات أو مودات الكشف (X-Ray, Autoclicker, Fly).</p>
+                </div>
+                <div class="bg-black/30 p-4 rounded-xl border border-white/5 flex items-start gap-3">
+                    <span class="text-accentPink font-bold text-lg">02.</span>
+                    <p class="text-sm text-gray-300">الاحترام والالتزام بالأخلاق في الدردشة وتجنب الشتم أو السخرية.</p>
+                </div>
+                <div class="bg-black/30 p-4 rounded-xl border border-white/5 flex items-start gap-3">
+                    <span class="text-accentPink font-bold text-lg">03.</span>
+                    <p class="text-sm text-gray-300">يمنع تخريب المباني أو سرقة المحتويات وخداع اللاعبين في التداول.</p>
+                </div>
+                <div class="bg-black/30 p-4 rounded-xl border border-white/5 flex items-start gap-3">
+                    <span class="text-accentPink font-bold text-lg">04.</span>
+                    <p class="text-sm text-gray-300">إبلاغ الإدارة فوراً عن أي أخطاء أو ثغرات (Bugs) وعدم استغلالها.</p>
+                </div>
+                <div class="bg-black/30 p-4 rounded-xl border border-white/5 flex items-start gap-3">
+                    <span class="text-accentPink font-bold text-lg">05.</span>
+                    <p class="text-sm text-gray-300">يمنع الإعلان عن أي سيرفرات أو روابط خارجية عبر الشات العام.</p>
+                </div>
+                <div class="bg-black/30 p-4 rounded-xl border border-white/5 flex items-start gap-3">
+                    <span class="text-accentPink font-bold text-lg">06.</span>
+                    <p class="text-sm text-gray-300">قرارات مشرفي Xcube MC نهائية وهدفها حماية حقوق الجميع.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="forms" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Report Form -->
+            <div class="glass-panel p-6 sm:p-8 relative">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-accentRed/10 border border-accentRed/30 flex items-center justify-center text-accentRed">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">تقديم بلاغ في Xcube MC</h3>
+                        <p class="text-xs text-gray-400">ساعدنا في حظر المخربين وتأمين السيرفر</p>
+                    </div>
+                </div>
+
+                <form action="https://formspree.io/f/xwvabozb" method="POST" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <input type="hidden" name="_subject" value="بلاغ جديد - Xcube MC">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">اسمك في اللعبة</label>
+                        <input type="text" name="Reporter_Name" required placeholder="مثال: Steve_Craft" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">اسم المخالف</label>
+                        <input type="text" name="Violator_Name" required placeholder="اسم الشخص المخالف" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">نوع المخالفة</label>
+                        <select name="Reason" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                            <option value="هاك / غش" class="bg-gray-900">استخدام هاك أو برامج خارجية</option>
+                            <option value="تخريب مباني" class="bg-gray-900">تخريب أو سرقة</option>
+                            <option value="سب وإهانة" class="bg-gray-900">تجاوز في الدردشة</option>
+                            <option value="آخر" class="bg-gray-900">سبب آخر</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">تفاصيل المخالفة / رابط دليل</label>
+                        <textarea name="Details" rows="3" placeholder="اشرح ما حدث بالتفصيل وأضف رابط صورة أو فيديو إن وجد..." class="w-full px-4 py-3 rounded-xl glass-input text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-accentRed to-rose-700 text-white font-bold text-sm shadow-lg hover:opacity-95 transition-opacity">
+                        <i class="fa-solid fa-paper-plane ml-2"></i> إرسال البلاغ
+                    </button>
                 </form>
             </div>
 
-            <div class="glass-card">
-                <h2 style="color:var(--success)">💡 الاقتراحات</h2>
-                <form action="https://formspree.io/f/xwvabozb" method="POST">
-                    <input type="text" name="user" placeholder="اسمك">
-                    <textarea name="msg" rows="4" placeholder="اقتراحك يهمنا..."></textarea>
-                    <button type="submit" class="btn" style="width: 100%; background: var(--success); color:white;">إرسال الاقتراح</button>
+            <!-- Suggestion Form -->
+            <div class="glass-panel p-6 sm:p-8 relative">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-accentGreen/10 border border-accentGreen/30 flex items-center justify-center text-accentGreen">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">مقترحات وتطوير السيرفر</h3>
+                        <p class="text-xs text-gray-400">شاركنا أفكارك لبناء سيرفر الأسطورة</p>
+                    </div>
+                </div>
+
+                <form action="https://formspree.io/f/xwvabozb" method="POST" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <input type="hidden" name="_subject" value="اقتراح جديد - Xcube MC">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">اسمك في اللعبة</label>
+                        <input type="text" name="Suggestor_Name" required placeholder="اسمك الكريم" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">اقتراحك المفضل</label>
+                        <textarea name="Suggestion_Message" rows="6" required placeholder="اكتب اقتراحك بالتفصيل (مودات، فعاليات، أنظمة جديدة)..." class="w-full px-4 py-3 rounded-xl glass-input text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-accentGreen to-emerald-700 text-white font-bold text-sm shadow-lg hover:opacity-95 transition-opacity">
+                        <i class="fa-solid fa-paper-plane ml-2"></i> إرسال الاقتراح
+                    </button>
                 </form>
             </div>
-        </div>
 
-        <div class="glass-card">
-            <h2>📜 سجل العقوبات</h2>
-            <div style="overflow-x: auto;">
-                <table>
-                    <tr><th>اللاعب</th><th>السبب</th><th>العقوبة</th></tr>
-                    <tr><td>Mero_Gamer</td><td>هاك طيران</td><td style="color:var(--danger)">باند مؤبد</td></tr>
-                    <tr><td>Almas_Hero</td><td>تجربة نظام</td><td style="color:var(--success)">لاعب مثالي</td></tr>
+        </div>
+    </section>
+
+    <section id="punishments" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-gavel text-accentNeon"></i> سجل عقوبات وتكريمات Xcube MC
+                    </h2>
+                    <p class="text-xs text-gray-400 mt-1">شفافية كاملة في متابعة الحظر وتكريم المبدعين</p>
+                </div>
+                <div class="text-xs text-gray-400 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                    تحديث تلقائي
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                    <thead>
+                        <tr class="border-b border-white/10 text-gray-400 text-xs uppercase font-bold">
+                            <th class="pb-3 px-4">اسم اللاعب</th>
+                            <th class="pb-3 px-4">السبب / البيان</th>
+                            <th class="pb-3 px-4">نوع الإجراء / الحالة</th>
+                            <th class="pb-3 px-4 text-center">التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5 text-gray-300">
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 font-bold flex items-center gap-2">
+                                <img src="https://mc-heads.net/avatar/Mero_Gamer/28" class="w-7 h-7 rounded-md" alt="head" onerror="this.src='https://placehold.co/28x28/1e293b/FFF?text=M'">
+                                Mero_Gamer
+                            </td>
+                            <td class="py-4 px-4">استخدام هاك طيران بساحة PVP</td>
+                            <td class="py-4 px-4">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-400 border border-red-500/20">
+                                    <i class="fa-solid fa-ban text-[10px] ml-1"></i> باند دائم
+                                </span>
+                            </td>
+                            <td class="py-4 px-4 text-center text-xs text-gray-400">اليوم</td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 font-bold flex items-center gap-2">
+                                <img src="https://mc-heads.net/avatar/Almas_Hero/28" class="w-7 h-7 rounded-md" alt="head" onerror="this.src='https://placehold.co/28x28/1e293b/FFF?text=A'">
+                                Almas_Hero
+                            </td>
+                            <td class="py-4 px-4">مساعدة في اكتشاف ثغرة ومساعدة المبتدئين</td>
+                            <td class="py-4 px-4">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                    <i class="fa-solid fa-award text-[10px] ml-1"></i> لاعب مثالي + رتبة
+                                </span>
+                            </td>
+                            <td class="py-4 px-4 text-center text-xs text-gray-400">أمس</td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 font-bold flex items-center gap-2">
+                                <img src="https://mc-heads.net/avatar/Creeper_Boy/28" class="w-7 h-7 rounded-md" alt="head" onerror="this.src='https://placehold.co/28x28/1e293b/FFF?text=C'">
+                                Creeper_Boy
+                            </td>
+                            <td class="py-4 px-4">تجاوز وإزعاج في الشات العام</td>
+                            <td class="py-4 px-4">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                    <i class="fa-solid fa-volume-xmark text-[10px] ml-1"></i> كتم (Mute 12h)
+                                </span>
+                            </td>
+                            <td class="py-4 px-4 text-center text-xs text-gray-400">منذ يومين</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div id="loginModal">
-        <div class="glass-card" style="width: 320px;">
-            <h2 style="margin-top:0;">تسجيل دخول</h2>
-            <input type="text" id="uIn" placeholder="الاسم في اللعبة">
-            <input type="password" id="pIn" placeholder="كلمة السر">
-            <button class="btn" style="width: 100%;" onclick="startAuth()">تأكيد</button>
-            <p onclick="closeLogin()" style="cursor:pointer; color:var(--pink); margin-top:20px;">[ إغلاق ]</p>
+    <footer class="mt-auto border-t border-white/10 bg-darkBg/90 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <div>
+                &copy; 2026 <strong class="text-white">XCUBE MC NETWORK</strong>. جميع الحقوق محفوظة. سيرفر مستقل وغير تابع لـ Mojang AB أو Microsoft.
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#hero" class="hover:text-accentNeon transition-colors">الأعلى</a>
+                <a href="#rules" class="hover:text-accentNeon transition-colors">القوانين</a>
+                <a href="#forms" class="hover:text-accentNeon transition-colors">الدعم الفني</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-all">
+        <div class="glass-panel w-full max-w-md p-6 sm:p-8 relative border-accentPurple/40 shadow-purple-glow animate-fadeIn">
+            
+            <button onclick="closeLoginModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-accentPurple to-accentPink mx-auto flex items-center justify-center text-white text-2xl mb-3 shadow-lg">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white">حساب Xcube MC</h3>
+                <p class="text-xs text-gray-400 mt-1">سجل بأسماء لاعبين Minecraft لربط حسابك</p>
+            </div>
+
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">اسمك في اللعبة (Username)</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute right-3 top-3.5 text-gray-400 text-xs"></i>
+                        <input type="text" id="usernameInput" required placeholder="مثال: Xcube_Player" class="w-full pr-9 pl-4 py-3 rounded-xl glass-input text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">كلمة السر</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute right-3 top-3.5 text-gray-400 text-xs"></i>
+                        <input type="password" id="passwordInput" required placeholder="••••••••" class="w-full pr-9 pl-4 py-3 rounded-xl glass-input text-sm">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-accentPurple to-accentNeon text-white font-extrabold text-sm shadow-purple-glow hover:opacity-90 transition-opacity">
+                    دخول / تسجيل
+                </button>
+            </form>
+
+            <div id="logoutSection" class="hidden mt-4 pt-4 border-t border-white/10 text-center">
+                <button onclick="logoutUser()" class="text-xs text-red-400 hover:text-red-300 font-bold flex items-center justify-center gap-1 mx-auto">
+                    <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج من الحساب
+                </button>
+            </div>
         </div>
     </div>
 
-    <script>
-        // 1. فتح وقفل النافذة (متصلح)
-        function openLogin() { document.getElementById('loginModal').style.display = 'flex'; }
-        function closeLogin() { document.getElementById('loginModal').style.display = 'none'; }
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-        // 2. نسخ الـ IP
-        function copyIP() {
-            navigator.clipboard.writeText("NitroServer-W4Kl.aternos.me:59841");
-            alert("تم نسخ العنوان! مستنيينك.");
+    <script>
+        // Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const bgColor = type === 'success' 
+                ? 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200' 
+                : 'bg-rose-950/90 border-rose-500/50 text-rose-200';
+            
+            const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-xl border backdrop-blur-md shadow-2xl text-sm font-semibold toast-animate ${bgColor}`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i> <span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
         }
 
-        // 3. نظام الحسابات (شغال 100%)
-        function startAuth() {
-            const user = document.getElementById('uIn').value;
-            const pass = document.getElementById('pIn').value;
+        // Copy Server IP Logic
+        function copyServerIP() {
+            const ipValue = document.getElementById('customIpInput').value.trim();
+            if (!ipValue) {
+                showToast("يرجى إدخال IP صالح أولاً", 'error');
+                return;
+            }
 
-            if (!user || !pass) { alert("املى البيانات!"); return; }
-
-            let db = JSON.parse(localStorage.getItem('nitroDB')) || {};
-
-            if (db[user]) {
-                if (db[user] === pass) {
-                    alert("أهلاً بك مجدداً يا " + user);
-                    success(user);
-                } else {
-                    alert("الباسورد غلط!");
-                }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ipValue).then(() => {
+                    showToast(`تم نسخ عنوان ${ipValue} بنجاح!`, 'success');
+                }).catch(() => {
+                    fallbackCopy(ipValue);
+                });
             } else {
-                db[user] = pass;
-                localStorage.setItem('nitroDB', JSON.stringify(db));
-                alert("تم إنشاء حسابك بنجاح!");
-                success(user);
+                fallbackCopy(ipValue);
             }
         }
 
-        function success(n) {
-            document.getElementById('loginBtn').innerText = "👤 " + n;
-            closeLogin();
+        function fallbackCopy(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`تم نسخ عنوان ${text} بنجاح!`, 'success');
         }
+
+        // Robust Fetch Logic for Aternos Server Status (Java & Bedrock Multi-Endpoint)
+        async function fetchServerStatus() {
+            const ipInput = document.getElementById('customIpInput').value.trim();
+            const statusIndicator = document.getElementById('statusIndicator');
+            const statusText = document.getElementById('statusText');
+            const playersCount = document.getElementById('playersCount');
+            const serverVersion = document.getElementById('serverVersion');
+            const refreshIcon = document.getElementById('refreshIcon');
+
+            if (refreshIcon) refreshIcon.classList.add('fa-spin');
+
+            let isOnline = false;
+            let onlinePlayers = 0;
+            let maxPlayers = 0;
+            let version = "1.20.x";
+
+            // Helper to query endpoints with timeout
+            const fetchWithTimeout = async (url, ms = 4000) => {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), ms);
+                try {
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timeoutId);
+                    if (!res.ok) return null;
+                    return await res.json();
+                } catch (e) {
+                    return null;
+                }
+            };
+
+            // 1. Try Java Status Endpoint (api.mcsrvstat.us/3/)
+            let data = await fetchWithTimeout(`https://api.mcsrvstat.us/3/${ipInput}`);
+            if (data && data.online) {
+                isOnline = true;
+                onlinePlayers = data.players ? data.players.online : 0;
+                maxPlayers = data.players ? data.players.max : 0;
+                version = data.version || version;
+            } 
+            
+            // 2. If offline, try mcstatus.io Java Endpoint
+            if (!isOnline) {
+                data = await fetchWithTimeout(`https://api.mcstatus.io/v2/status/java/${ipInput}`);
+                if (data && data.online) {
+                    isOnline = true;
+                    onlinePlayers = data.players ? data.players.online : 0;
+                    maxPlayers = data.players ? data.players.max : 0;
+                    version = data.version ? data.version.name_clean : version;
+                }
+            }
+
+            // 3. If still offline, check Bedrock Edition Endpoint (api.mcsrvstat.us/bedrock/3/)
+            if (!isOnline) {
+                data = await fetchWithTimeout(`https://api.mcsrvstat.us/bedrock/3/${ipInput}`);
+                if (data && data.online) {
+                    isOnline = true;
+                    onlinePlayers = data.players ? data.players.online : 0;
+                    maxPlayers = data.players ? data.players.max : 0;
+                    version = data.version || "Bedrock / PE";
+                }
+            }
+
+            // Update UI Based on Status
+            if (isOnline) {
+                statusIndicator.className = "w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]";
+                statusText.className = "text-xs font-bold text-emerald-400 uppercase tracking-wider";
+                statusText.innerText = "Xcube MC متصل الان (ONLINE)";
+                playersCount.innerText = `${onlinePlayers} / ${maxPlayers}`;
+                serverVersion.innerText = version;
+            } else {
+                statusIndicator.className = "w-3 h-3 rounded-full bg-rose-500";
+                statusText.className = "text-xs font-bold text-rose-400 uppercase tracking-wider";
+                statusText.innerText = "السيرفر مغلق حالياً (OFFLINE)";
+                playersCount.innerText = "0 / 0";
+                serverVersion.innerText = "غير متصل";
+            }
+
+            if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+        }
+
+        function refreshStatus() {
+            showToast("جاري فحص حالة السيرفر المباشرة...", 'success');
+            fetchServerStatus();
+        }
+
+        // Modal Controls
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+            checkActiveUser();
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        // Account Auth with LocalStorage
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const user = document.getElementById('usernameInput').value.trim();
+            const pass = document.getElementById('passwordInput').value.trim();
+
+            if (!user || !pass) {
+                showToast("يرجى كتابة الاسم وكلمة السر", 'error');
+                return;
+            }
+
+            let db = JSON.parse(localStorage.getItem('xcubeDB')) || {};
+
+            if (db[user]) {
+                if (db[user] === pass) {
+                    localStorage.setItem('xcubeCurrentUser', user);
+                    showToast(`أهلاً بك مجدداً يا ${user} في Xcube MC!`, 'success');
+                    updateAuthUI(user);
+                    closeLoginModal();
+                } else {
+                    showToast("كلمة السر غير صحيحة!", 'error');
+                }
+            } else {
+                db[user] = pass;
+                localStorage.setItem('xcubeDB', JSON.stringify(db));
+                localStorage.setItem('xcubeCurrentUser', user);
+                showToast("تم إنشاء حسابك وتسجيل الدخول بنجاح!", 'success');
+                updateAuthUI(user);
+                closeLoginModal();
+            }
+        }
+
+        function updateAuthUI(username) {
+            const authBtnText = document.getElementById('authBtnText');
+            if (username) {
+                authBtnText.innerText = username;
+            } else {
+                authBtnText.innerText = "تسجيل الدخول";
+            }
+        }
+
+        function checkActiveUser() {
+            const currentUser = localStorage.getItem('xcubeCurrentUser');
+            const logoutSection = document.getElementById('logoutSection');
+            if (currentUser) {
+                logoutSection.classList.remove('hidden');
+                document.getElementById('usernameInput').value = currentUser;
+            } else {
+                logoutSection.classList.add('hidden');
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('xcubeCurrentUser');
+            updateAuthUI(null);
+            document.getElementById('usernameInput').value = '';
+            document.getElementById('passwordInput').value = '';
+            checkActiveUser();
+            showToast("تم تسجيل الخروج بنجاح", 'success');
+            closeLoginModal();
+        }
+
+        function handleFormSubmit(e) {
+            showToast("تم استلام طلبك وجاري إرساله...", 'success');
+        }
+
+        // On Load Init
+        window.onload = function() {
+            fetchServerStatus();
+            const currentUser = localStorage.getItem('xcubeCurrentUser');
+            if (currentUser) {
+                updateAuthUI(currentUser);
+            }
+
+            // Input change listener for live IP checks
+            document.getElementById('customIpInput').addEventListener('change', fetchServerStatus);
+        };
     </script>
 </body>
 </html>

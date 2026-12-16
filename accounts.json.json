@@ -1,0 +1,25 @@
+{
+  "accounts": [
+    {
+      "username": "MatrixYasta",
+      "role": "Owner",
+      "rank": "الأونر 👑",
+      "joined": "2026-01-01",
+      "coins": 9999
+    },
+    {
+      "username": "Xcube_Player",
+      "role": "Beta Tester",
+      "rank": "مختبر البيتا",
+      "joined": "2026-12-01",
+      "coins": 250
+    },
+    {
+      "username": "Xcube",
+      "role": "Admin",
+      "rank": "مميز",
+      "joined": "2026-11-20",
+      "coins": 640
+    }
+  ]
+}

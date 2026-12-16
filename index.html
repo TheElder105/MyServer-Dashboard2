@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xcube MC | سيرفر ماين كرافت العربي الأول</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-    <!-- Google Fonts: Cairo & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
@@ -24,7 +21,8 @@
                         accentPink: '#ff007a',
                         accentPurple: '#8b5cf6',
                         accentGreen: '#10b981',
-                        accentRed: '#ef4444'
+                        accentRed: '#ef4444',
+                        accentGold: '#f59e0b'
                     },
                     fontFamily: {
                         cairo: ['Cairo', 'sans-serif'],
@@ -34,6 +32,7 @@
                         'neon-glow': '0 0 25px rgba(0, 240, 255, 0.35)',
                         'purple-glow': '0 0 25px rgba(139, 92, 246, 0.35)',
                         'pink-glow': '0 0 25px rgba(255, 0, 122, 0.3)',
+                        'gold-glow': '0 0 25px rgba(245, 158, 11, 0.35)'
                     }
                 }
             }
@@ -49,7 +48,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Glassmorphism Styles */
         .glass-panel {
             background: rgba(17, 24, 39, 0.65);
             backdrop-filter: blur(16px);
@@ -77,29 +75,17 @@
             box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
         }
 
-        /* Glowing Gradient Text */
         .gradient-text {
             background: linear-gradient(135deg, #00f0ff 0%, #8b5cf6 50%, #ff007a 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #030712;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #00f0ff;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
 
-        /* Toast Animation */
         @keyframes slideIn {
             from { transform: translateY(100%) scale(0.9); opacity: 0; }
             to { transform: translateY(0) scale(1); opacity: 1; }
@@ -108,7 +94,15 @@
             animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
-        /* Grid Pattern Overlay */
+        @keyframes minePop {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.9) rotate(-4deg); }
+            100% { transform: scale(1); }
+        }
+        .mine-hit {
+            animation: minePop 0.18s ease;
+        }
+
         .bg-grid {
             background-size: 40px 40px;
             background-image: 
@@ -121,8 +115,6 @@
 
     <header class="sticky top-0 z-50 backdrop-blur-md bg-darkBg/80 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
-            <!-- Logo with Xcube MC Identity -->
             <a href="#" class="flex items-center gap-3 group">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-accentNeon via-accentPurple to-accentPink p-0.5 shadow-neon-glow group-hover:scale-105 transition-transform">
                     <div class="w-full h-full bg-darkBg rounded-[10px] flex items-center justify-center">
@@ -135,17 +127,21 @@
                 </div>
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm">
-                <a href="#hero" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-house text-xs"></i> الرئيسية</a>
-                <a href="#features" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-star text-xs"></i> المميزات</a>
-                <a href="#rules" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-book-bookmark text-xs"></i> القوانين</a>
-                <a href="#punishments" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-gavel text-xs"></i> العقوبات</a>
-                <a href="#forms" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-2"><i class="fa-solid fa-paper-plane text-xs"></i> التواصل</a>
+            <nav class="hidden lg:flex items-center gap-6 font-semibold text-sm">
+                <a href="#hero" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-1.5"><i class="fa-solid fa-house text-xs"></i> الرئيسية</a>
+                <a href="#minigame" class="text-gray-300 hover:text-accentGold transition-colors flex items-center gap-1.5"><i class="fa-solid fa-gem text-xs"></i> لعبة التعدين</a>
+                <a href="#ranks" class="text-gray-300 hover:text-accentPurple transition-colors flex items-center gap-1.5"><i class="fa-solid fa-crown text-xs"></i> الرتب</a>
+                <a href="#rules" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-1.5"><i class="fa-solid fa-book-bookmark text-xs"></i> القوانين</a>
+                <a href="#punishments" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-1.5"><i class="fa-solid fa-gavel text-xs"></i> العقوبات</a>
+                <a href="#forms" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-1.5"><i class="fa-solid fa-paper-plane text-xs"></i> التواصل</a>
             </nav>
 
-            <!-- User Auth & Action Buttons -->
             <div class="flex items-center gap-3">
+                <div id="headerCoinsPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-extrabold">
+                    <i class="fa-solid fa-coins"></i>
+                    <span id="headerCoinsCount">0</span>
+                </div>
+
                 <button id="authBtn" onclick="openLoginModal()" class="relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 bg-gradient-to-r from-accentPurple to-indigo-600 rounded-xl hover:shadow-purple-glow hover:scale-105 active:scale-95">
                     <i class="fa-solid fa-user-astronaut ml-2"></i>
                     <span id="authBtnText">تسجيل الدخول</span>
@@ -177,10 +173,43 @@
                 انضم الآن لمجتمع Xcube MC، واكتشف حروب الكلان، الاقتصاد المتطور، نظام حماية الأراضي الحديث، والعديد من الأفعال القتالية والمكافآت اليومية!
             </p>
 
-            <!-- Dynamic Server IP Copy Card & Robust Live Status Block -->
+            <div id="playerProfileCard" class="hidden max-w-2xl mx-auto glass-panel p-5 mb-6 border-accentPurple/40 text-right">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <img
+                            id="profileAvatar"
+                            src=""
+                            alt="Player Avatar"
+                            class="w-14 h-14 rounded-xl bg-slate-800 border border-white/10"
+                            onerror="this.src='https://placehold.co/56x56/1e293b/FFF?text=MC'"
+                        />
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="profileUsername" class="text-lg font-extrabold text-white"></span>
+                                <span id="profileRankBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-accentPurple/20 text-purple-300 border border-accentPurple/30"></span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">
+                                الدور: <strong id="profileRole" class="text-accentNeon"></strong> •
+                                تاريخ الانضمام: <strong id="profileJoined" class="text-gray-200"></strong> •
+                                رصيدك: <strong id="profileCoins" class="text-amber-400"></strong> عملة
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="#ownerDashboard" id="ownerQuickJumpBtn" class="hidden text-xs px-3 py-2 rounded-xl bg-amber-500 text-black font-extrabold hover:opacity-90 transition">
+                            لوحة الأونر 👑
+                        </a>
+                        <a href="#minigame" class="text-xs px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/30 text-amber-300 font-bold transition">
+                            اجمع عملات ⛏️
+                        </a>
+                        <button onclick="openLoginModal()" class="text-xs px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 font-bold transition">
+                            حسابي
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <div class="max-w-2xl mx-auto glass-panel p-6 mb-8 border-accentNeon/20 hover:border-accentNeon/50 transition-all">
-                
-                <!-- Status Row -->
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-white/10 mb-4">
                     <div class="text-right w-full sm:w-auto">
                         <div class="flex items-center gap-2 mb-1">
@@ -198,7 +227,6 @@
                     </button>
                 </div>
 
-                <!-- Custom IP Input & Copy Box -->
                 <div class="flex flex-col sm:flex-row items-center gap-3">
                     <div class="relative w-full">
                         <i class="fa-solid fa-server absolute right-3 top-3.5 text-accentNeon text-sm"></i>
@@ -219,6 +247,157 @@
                 <a href="https://t.me" target="_blank" class="px-5 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 hover:bg-sky-500 hover:text-white transition-all text-sm font-bold flex items-center gap-2">
                     <i class="fa-brands fa-telegram text-base"></i> مجتمع التليجرام
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="ownerDashboard" class="hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel p-6 sm:p-8 border-amber-400/50 shadow-gold-glow">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 border-b border-white/10 pb-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-300 flex items-center gap-3">
+                        <i class="fa-solid fa-crown"></i> لوحة تحكم الأونر — إدارة الحسابات والكوينز
+                    </h2>
+                    <p class="text-gray-300 text-xs sm:text-sm mt-1">
+                        الباسورد الافتراضي لأي حساب تنشئه هنا: <strong class="text-accentNeon">Xcube1234</strong> — وتقدر تنسخ كود <code class="text-accentNeon">accounts.json</code> المحدّث لرفعه على GitHub.
+                    </p>
+                </div>
+                <button onclick="copyGeneratedAccountsJson()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-extrabold text-xs hover:opacity-95 transition flex items-center gap-2">
+                    <i class="fa-solid fa-file-code"></i> نسخ كود accounts.json المحدّث
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-black/40 border border-white/10 rounded-2xl p-5 space-y-4">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus text-accentNeon"></i> إنشاء / تعديل حساب لاعب
+                    </h3>
+                    <form onsubmit="ownerCreateOrUpdateAccount(event)" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1">اسم اللاعب في اللعبة</label>
+                                <input type="text" id="adminTargetUsername" required placeholder="مثال: Ahmed_MC" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1">باسورد الحساب (الافتراضي Xcube1234)</label>
+                                <input type="text" id="adminTargetPassword" placeholder="اتركه فارغاً لاستخدام Xcube1234" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1">الرتبة الظاهرة</label>
+                                <select id="adminTargetRank" class="w-full px-3 py-2.5 rounded-xl glass-input text-sm">
+                                    <option value="الأونر 👑" class="bg-gray-900">الأونر 👑</option>
+                                    <option value="VIP ذهبي ⭐" class="bg-gray-900">VIP ذهبي ⭐</option>
+                                    <option value="مشرف Helper 🛡️" class="bg-gray-900">مشرف Helper 🛡️</option>
+                                    <option value="باني Builder 🧱" class="bg-gray-900">باني Builder 🧱</option>
+                                    <option value="مختبر البيتا 🧪" class="bg-gray-900">مختبر البيتا 🧪</option>
+                                    <option value="عضو مميز" class="bg-gray-900">عضو مميز</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1">الدور (Role)</label>
+                                <input type="text" id="adminTargetRole" value="VIP" required class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1">رصيد الكوينز</label>
+                                <input type="number" id="adminTargetCoins" value="500" min="0" required class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm text-amber-300 font-bold">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-accentNeon to-blue-600 text-black font-extrabold text-sm hover:opacity-95 transition">
+                            حفظ الحساب وتطبيق التعديلات فوراً
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-black/40 border border-white/10 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-coins text-amber-400"></i> إضافة كوينز سريعة لحسابك
+                        </h3>
+                        <button type="button" onclick="ownerQuickAddMyCoins(1000)" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold hover:bg-amber-500 hover:text-black transition">
+                            +1000 كوينز لحسابي
+                        </button>
+                    </div>
+
+                    <div id="adminAccountsList" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-xs"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="minigame" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel p-6 sm:p-8 border-amber-500/30 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 border-b border-white/10 pb-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
+                        <i class="fa-solid fa-gem text-amber-400"></i> منجم Xcube MC — اكسب عملات لحسابك!
+                    </h2>
+                    <p class="text-gray-400 text-sm mt-1">
+                        اضغط على البلوكات لتعدينها وجمع العملات! العملات بتتحفظ في حسابك وتقدر تستخدمها في التقديم على الرتب.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm font-extrabold">
+                        رصيدك الحالي: <span id="gameBalanceDisplay">0</span> عملة
+                    </div>
+                    <button type="button" onclick="upgradePickaxe()" id="upgradePickaxeBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black text-xs font-extrabold hover:opacity-90 transition">
+                        تطوير البيكاكس (100 عملة)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                <div class="lg:col-span-2 flex flex-col items-center justify-center bg-black/40 border border-white/10 rounded-2xl p-8 text-center">
+                    <div id="currentOreBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 mb-4">
+                        بلوكة دايموند (+15 عملة)
+                    </div>
+
+                    <button
+                        type="button"
+                        id="mineBlockBtn"
+                        onclick="mineBlock()"
+                        class="w-32 h-32 rounded-3xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-800 border-4 border-white/20 shadow-neon-glow flex flex-col items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform cursor-pointer select-none"
+                    >
+                        <i id="mineBlockIcon" class="fa-solid fa-gem text-5xl mb-1"></i>
+                        <span id="mineBlockLabel" class="text-xs font-extrabold tracking-wider">اضغط للتعدين</span>
+                    </button>
+
+                    <div class="w-full max-w-md mt-6">
+                        <div class="flex justify-between text-xs text-gray-400 mb-1">
+                            <span>متانة البلوكة</span>
+                            <span id="blockHpText">3 / 3</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="blockHpBar" class="h-full bg-gradient-to-r from-accentNeon to-accentPurple transition-all duration-150" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-black/30 border border-white/10 rounded-2xl p-5 space-y-4">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-pickaxe text-accentNeon"></i> إحصائيات التعدين
+                    </h3>
+                    <div class="space-y-2 text-xs text-gray-300">
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <span>قوة البيكاكس الحالي:</span>
+                            <strong id="pickaxePowerText" class="text-accentNeon">المستوى 1 (ضربة = 1)</strong>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <span>البلوكات المكسورة:</span>
+                            <strong id="blocksMinedText" class="text-white">0</strong>
+                        </div>
+                        <div class="flex justify-between py-2">
+                            <span>حالة الحفظ:</span>
+                            <strong id="saveStatusText" class="text-emerald-400">محفوظ تلقائياً</strong>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-gray-400 leading-relaxed">
+                        💡 كل بلوكة بتكسرها بتديك عملات عشوائية (فحم، ذهب، دايموند، إميرالد، أو بلوكة Xcube النادرة +50 عملة!).
+                    </p>
+                </div>
             </div>
         </div>
     </section>
@@ -259,6 +438,120 @@
                     نظام تجاري كامل يتضمن مزادات بين اللاعبين، متاجر فرعية، وإمكانية بيع وشراء الموارد بأمان.
                 </p>
             </div>
+        </div>
+    </section>
+
+    <section id="ranks" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">رتب <span class="text-accentPurple">XCUBE MC</span> والتقديم عليها</h2>
+            <p class="text-gray-400 text-sm sm:text-base">اختر الرتبة المناسبة لك وقدّم طلبك ليصل مباشرة إلى إدارة السيرفر على الجيميل</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="glass-panel p-6 border-amber-500/30 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">VIP</span>
+                        <span class="text-xs font-bold text-amber-400">300 عملة من اللعبة</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2">رتبة VIP الذهبية</h3>
+                    <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                        <li>• شارة VIP مميزة في الشات والتاب</li>
+                        <li>• صلاحية حماية أراضي إضافية</li>
+                        <li>• كيت أسبوعي خاص ومكافآت</li>
+                    </ul>
+                </div>
+                <button type="button" onclick="selectRankForApplication('VIP (300 عملة)')" class="w-full py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500 hover:text-black text-amber-300 border border-amber-500/30 font-bold text-xs transition">
+                    اختيار الرتبة للتقديم
+                </button>
+            </div>
+
+            <div class="glass-panel p-6 border-accentNeon/30 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">BUILDER</span>
+                        <span class="text-xs font-bold text-cyan-400">تقديم بالموهبة</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2">رتبة باني (Builder)</h3>
+                    <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                        <li>• المشاركة في بناء السباون والفعاليات</li>
+                        <li>• أدوات بناء متقدمة وصلاحيات خاصة</li>
+                        <li>• شارة Builder رسمية في السيرفر</li>
+                    </ul>
+                </div>
+                <button type="button" onclick="selectRankForApplication('Builder (باني)')" class="w-full py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500 hover:text-black text-cyan-300 border border-cyan-500/30 font-bold text-xs transition">
+                    اختيار الرتبة للتقديم
+                </button>
+            </div>
+
+            <div class="glass-panel p-6 border-accentPurple/30 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-500/20 text-purple-300 border border-purple-500/30">HELPER</span>
+                        <span class="text-xs font-bold text-purple-400">تقديم إدارة</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2">رتبة مساعد (Helper)</h3>
+                    <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                        <li>• مساعدة اللاعبين الجدد وحفظ النظام</li>
+                        <li>• صلاحيات كتم ومراقبة الشات</li>
+                        <li>• تواصل مباشر مع الأونر والإدارة</li>
+                    </ul>
+                </div>
+                <button type="button" onclick="selectRankForApplication('Helper (مساعد إدارة)')" class="w-full py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500 hover:text-white text-purple-300 border border-purple-500/30 font-bold text-xs transition">
+                    اختيار الرتبة للتقديم
+                </button>
+            </div>
+        </div>
+
+        <div id="rankFormBox" class="max-w-3xl mx-auto glass-panel p-6 sm:p-8 border-accentPurple/40">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-11 h-11 rounded-xl bg-accentPurple/15 border border-accentPurple/30 flex items-center justify-center text-accentPurple text-lg">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white">نموذج التقديم على رتبة في Xcube MC</h3>
+                    <p class="text-xs text-gray-400">بيوصلك الطلب مباشرة على الجيميل مع اسم اللاعب ورصيده</p>
+                </div>
+            </div>
+
+            <form action="https://formspree.io/f/xwvabozb" method="POST" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <input type="hidden" name="_subject" value="طلب تقديم على رتبة جديدة - Xcube MC">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">اسمك في اللعبة</label>
+                        <input type="text" id="rankPlayerNameInput" name="Rank_Applicant_Name" required placeholder="مثال: MatrixYasta" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">رصيدك الحالي من العملات</label>
+                        <input type="text" id="rankCoinsInput" name="Player_Coins" readonly value="0 عملة" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-amber-300 font-bold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">الرتبة المطلوبة</label>
+                        <select id="rankSelectInput" name="Requested_Rank" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                            <option value="VIP (300 عملة)" class="bg-gray-900">رتبة VIP (300 عملة)</option>
+                            <option value="Builder (باني)" class="bg-gray-900">رتبة باني (Builder)</option>
+                            <option value="Helper (مساعد إدارة)" class="bg-gray-900">رتبة مساعد (Helper)</option>
+                            <option value="Beta Tester (مختبر بيتا)" class="bg-gray-900">رتبة مختبر بيتا (Beta Tester)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">حسابك على ديسكورد أو تليجرام</label>
+                        <input type="text" name="Contact_Handle" required placeholder="مثال: @username" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">ليه تستحق الرتبة دي؟ (خبرتك أو سبب التقديم)</label>
+                    <textarea name="Rank_Reason" rows="3" required placeholder="اكتب نبذة بسيطة عن خبرتك في ماين كرافت أو سبب طلب الرتبة..." class="w-full px-4 py-3 rounded-xl glass-input text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-accentPurple to-accentNeon text-white font-extrabold text-sm shadow-purple-glow hover:opacity-95 transition-opacity">
+                    <i class="fa-solid fa-paper-plane ml-2"></i> إرسال طلب الرتبة للإدارة
+                </button>
+            </form>
         </div>
     </section>
 
@@ -307,9 +600,7 @@
 
     <section id="forms" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            
-            <!-- Report Form -->
-            <div class="glass-panel p-6 sm:p-8 relative">
+            <div id="report" class="glass-panel p-6 sm:p-8 relative">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-10 h-10 rounded-xl bg-accentRed/10 border border-accentRed/30 flex items-center justify-center text-accentRed">
                         <i class="fa-solid fa-triangle-exclamation"></i>
@@ -324,7 +615,7 @@
                     <input type="hidden" name="_subject" value="بلاغ جديد - Xcube MC">
                     <div>
                         <label class="block text-xs font-semibold text-gray-300 mb-1">اسمك في اللعبة</label>
-                        <input type="text" name="Reporter_Name" required placeholder="مثال: Steve_Craft" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                        <input type="text" id="reporterNameInput" name="Reporter_Name" required placeholder="مثال: Steve_Craft" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-300 mb-1">اسم المخالف</label>
@@ -349,7 +640,6 @@
                 </form>
             </div>
 
-            <!-- Suggestion Form -->
             <div class="glass-panel p-6 sm:p-8 relative">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-10 h-10 rounded-xl bg-accentGreen/10 border border-accentGreen/30 flex items-center justify-center text-accentGreen">
@@ -365,7 +655,7 @@
                     <input type="hidden" name="_subject" value="اقتراح جديد - Xcube MC">
                     <div>
                         <label class="block text-xs font-semibold text-gray-300 mb-1">اسمك في اللعبة</label>
-                        <input type="text" name="Suggestor_Name" required placeholder="اسمك الكريم" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                        <input type="text" id="suggestorNameInput" name="Suggestor_Name" required placeholder="اسمك الكريم" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-300 mb-1">اقتراحك المفضل</label>
@@ -376,7 +666,6 @@
                     </button>
                 </form>
             </div>
-
         </div>
     </section>
 
@@ -465,8 +754,7 @@
 
     <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-all">
         <div class="glass-panel w-full max-w-md p-6 sm:p-8 relative border-accentPurple/40 shadow-purple-glow animate-fadeIn">
-            
-            <button onclick="closeLoginModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 flex items-center justify-center transition-colors">
+            <button type="button" onclick="closeLoginModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
@@ -483,7 +771,7 @@
                     <label class="block text-xs font-semibold text-gray-300 mb-1">اسمك في اللعبة (Username)</label>
                     <div class="relative">
                         <i class="fa-solid fa-user absolute right-3 top-3.5 text-gray-400 text-xs"></i>
-                        <input type="text" id="usernameInput" required placeholder="مثال: Xcube_Player" class="w-full pr-9 pl-4 py-3 rounded-xl glass-input text-sm">
+                        <input type="text" id="usernameInput" required placeholder="مثال: MatrixYasta" class="w-full pr-9 pl-4 py-3 rounded-xl glass-input text-sm">
                     </div>
                 </div>
 
@@ -501,26 +789,492 @@
             </form>
 
             <div id="logoutSection" class="hidden mt-4 pt-4 border-t border-white/10 text-center">
-                <button onclick="logoutUser()" class="text-xs text-red-400 hover:text-red-300 font-bold flex items-center justify-center gap-1 mx-auto">
+                <button type="button" onclick="logoutUser()" class="text-xs text-red-400 hover:text-red-300 font-bold flex items-center justify-center gap-1 mx-auto">
                     <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج من الحساب
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
-        // Toast Notification System
+        const OWNER_CONFIG = {
+            aliases: ['matrixyasta', 'ماتركس يسطا', 'ماتريكس يسطا'],
+            canonicalUsername: 'MatrixYasta',
+            password: 'XcubeOwner2026',
+            defaultCreatedAccountPassword: 'Xcube1234',
+            rank: 'الأونر 👑',
+            role: 'Owner',
+            joined: '2026-01-01',
+            defaultCoins: 9999
+        };
+
+        let jsonAccounts = [];
+
+        function isOwnerAlias(name) {
+            if (!name) return false;
+            return OWNER_CONFIG.aliases.includes(name.trim().toLowerCase());
+        }
+
+        function getOwnerCustomProfiles() {
+            try {
+                return JSON.parse(localStorage.getItem('xcubeOwnerCustomProfiles')) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveOwnerCustomProfiles(profiles) {
+            localStorage.setItem('xcubeOwnerCustomProfiles', JSON.stringify(profiles));
+        }
+
+        function isOwnerSessionActive() {
+            return localStorage.getItem('xcubeIsOwnerVerified') === 'true';
+        }
+
+        function findManagedAccount(username) {
+            if (!username) return null;
+            const targetLower = username.trim().toLowerCase();
+            const customProfiles = getOwnerCustomProfiles();
+            const customKey = Object.keys(customProfiles).find((k) => k.toLowerCase() === targetLower);
+            if (customKey) return customProfiles[customKey];
+
+            const jsonMatch = jsonAccounts.find(
+                (acc) => acc && acc.username && acc.username.toLowerCase() === targetLower
+            );
+            return jsonMatch || null;
+        }
+
+        const ores = [
+            { name: 'بلوكة فحم', reward: 5, maxHp: 2, badge: 'bg-slate-500/20 text-slate-300 border-slate-500/30', grad: 'from-slate-600 via-slate-800 to-black', icon: 'fa-cube' },
+            { name: 'بلوكة ذهب', reward: 10, maxHp: 3, badge: 'bg-amber-500/20 text-amber-300 border-amber-500/30', grad: 'from-amber-400 via-yellow-600 to-orange-800', icon: 'fa-coins' },
+            { name: 'بلوكة دايموند', reward: 15, maxHp: 3, badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30', grad: 'from-cyan-400 via-blue-600 to-indigo-800', icon: 'fa-gem' },
+            { name: 'بلوكة إميرالد', reward: 25, maxHp: 4, badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', grad: 'from-emerald-400 via-green-600 to-teal-900', icon: 'fa-diamond' },
+            { name: 'بلوكة Xcube الأسطورية', reward: 50, maxHp: 5, badge: 'bg-pink-500/20 text-pink-300 border-pink-500/30', grad: 'from-accentNeon via-accentPurple to-accentPink', icon: 'fa-crown' }
+        ];
+
+        let currentOre = ores[2];
+        let currentHp = currentOre.maxHp;
+
+        function getPlayerProgressStore() {
+            try {
+                return JSON.parse(localStorage.getItem('xcubePlayerStats')) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function savePlayerProgressStore(store) {
+            localStorage.setItem('xcubePlayerStats', JSON.stringify(store));
+        }
+
+        function getActiveUsername() {
+            return localStorage.getItem('xcubeCurrentUser') || 'Guest_Miner';
+        }
+
+        function getPlayerStats(username) {
+            const store = getPlayerProgressStore();
+            const managed = findManagedAccount(username);
+
+            let baseCoins = 0;
+            if (managed && typeof managed.coins === 'number') {
+                baseCoins = managed.coins;
+            } else if (isOwnerAlias(username)) {
+                baseCoins = OWNER_CONFIG.defaultCoins;
+            }
+
+            if (!store[username]) {
+                store[username] = { extraCoins: 0, pickaxeLevel: 1, blocksMined: 0 };
+                savePlayerProgressStore(store);
+            }
+
+            return {
+                totalCoins: baseCoins + (store[username].extraCoins || 0),
+                pickaxeLevel: store[username].pickaxeLevel || 1,
+                blocksMined: store[username].blocksMined || 0
+            };
+        }
+
+        function spawnNextOre() {
+            const roll = Math.random();
+            if (roll < 0.35) currentOre = ores[0];
+            else if (roll < 0.65) currentOre = ores[1];
+            else if (roll < 0.85) currentOre = ores[2];
+            else if (roll < 0.96) currentOre = ores[3];
+            else currentOre = ores[4];
+
+            currentHp = currentOre.maxHp;
+            updateOreUI();
+        }
+
+        function updateOreUI() {
+            const badge = document.getElementById('currentOreBadge');
+            const btn = document.getElementById('mineBlockBtn');
+            const icon = document.getElementById('mineBlockIcon');
+            const hpText = document.getElementById('blockHpText');
+            const hpBar = document.getElementById('blockHpBar');
+
+            if (!badge || !btn || !icon || !hpText || !hpBar) return;
+
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold border mb-4 ${currentOre.badge}`;
+            badge.textContent = `${currentOre.name} (+${currentOre.reward} عملة)`;
+            btn.className = `w-32 h-32 rounded-3xl bg-gradient-to-br ${currentOre.grad} border-4 border-white/20 shadow-neon-glow flex flex-col items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform cursor-pointer select-none`;
+            icon.className = `fa-solid ${currentOre.icon} text-5xl mb-1`;
+            hpText.textContent = `${Math.max(0, currentHp)} / ${currentOre.maxHp}`;
+            hpBar.style.width = `${Math.max(0, (currentHp / currentOre.maxHp) * 100)}%`;
+        }
+
+        function mineBlock() {
+            const username = getActiveUsername();
+            const store = getPlayerProgressStore();
+            const stats = getPlayerStats(username);
+
+            const btn = document.getElementById('mineBlockBtn');
+            if (btn) {
+                btn.classList.remove('mine-hit');
+                void btn.offsetWidth;
+                btn.classList.add('mine-hit');
+            }
+
+            currentHp -= stats.pickaxeLevel;
+
+            if (currentHp <= 0) {
+                store[username].extraCoins = (store[username].extraCoins || 0) + currentOre.reward;
+                store[username].blocksMined = (store[username].blocksMined || 0) + 1;
+                savePlayerProgressStore(store);
+
+                showToast(`كسّرت ${currentOre.name} وكسبت +${currentOre.reward} عملة!`, 'success');
+                spawnNextOre();
+            } else {
+                updateOreUI();
+            }
+
+            syncAllCoinsUI();
+        }
+
+        function upgradePickaxe() {
+            const username = getActiveUsername();
+            const store = getPlayerProgressStore();
+            const stats = getPlayerStats(username);
+            const upgradeCost = stats.pickaxeLevel * 100;
+
+            if (stats.totalCoins < upgradeCost) {
+                showToast(`تحتاج ${upgradeCost} عملة لتطوير البيكاكس!`, 'error');
+                return;
+            }
+
+            store[username].extraCoins = (store[username].extraCoins || 0) - upgradeCost;
+            store[username].pickaxeLevel = stats.pickaxeLevel + 1;
+            savePlayerProgressStore(store);
+
+            showToast(`تم تطوير البيكاكس إلى المستوى ${store[username].pickaxeLevel}!`, 'success');
+            syncAllCoinsUI();
+        }
+
+        function syncAllCoinsUI() {
+            const loggedUser = localStorage.getItem('xcubeCurrentUser');
+            const activeName = loggedUser || 'Guest_Miner';
+            const stats = getPlayerStats(activeName);
+
+            const gameBal = document.getElementById('gameBalanceDisplay');
+            const pickPow = document.getElementById('pickaxePowerText');
+            const blocksMin = document.getElementById('blocksMinedText');
+            const upgBtn = document.getElementById('upgradePickaxeBtn');
+            const headerCoinsCount = document.getElementById('headerCoinsCount');
+            const rankCoinsInput = document.getElementById('rankCoinsInput');
+
+            if (gameBal) gameBal.textContent = stats.totalCoins;
+            if (pickPow) pickPow.textContent = `المستوى ${stats.pickaxeLevel} (ضربة = ${stats.pickaxeLevel})`;
+            if (blocksMin) blocksMin.textContent = stats.blocksMined;
+            if (upgBtn) upgBtn.textContent = `تطوير البيكاكس (${stats.pickaxeLevel * 100} عملة)`;
+            if (headerCoinsCount) headerCoinsCount.textContent = stats.totalCoins;
+            if (rankCoinsInput) rankCoinsInput.value = `${stats.totalCoins} عملة`;
+
+            if (loggedUser) {
+                renderPlayerCard(loggedUser);
+            }
+            updateOwnerDashboardVisibility();
+        }
+
+        function updateOwnerDashboardVisibility() {
+            const dashboard = document.getElementById('ownerDashboard');
+            const quickJump = document.getElementById('ownerQuickJumpBtn');
+            if (!dashboard || !quickJump) return;
+
+            if (isOwnerSessionActive()) {
+                dashboard.classList.remove('hidden');
+                quickJump.classList.remove('hidden');
+                renderAdminAccountsList();
+            } else {
+                dashboard.classList.add('hidden');
+                quickJump.classList.add('hidden');
+            }
+        }
+
+        function ownerCreateOrUpdateAccount(e) {
+            e.preventDefault();
+            if (!isOwnerSessionActive()) {
+                showToast('هذه الصلاحية للأونر فقط!', 'error');
+                return;
+            }
+
+            const targetUser = document.getElementById('adminTargetUsername').value.trim();
+            const customPassInput = document.getElementById('adminTargetPassword').value.trim();
+            const targetRank = document.getElementById('adminTargetRank').value;
+            const targetRole = document.getElementById('adminTargetRole').value.trim() || 'Member';
+            const targetCoins = parseInt(document.getElementById('adminTargetCoins').value, 10) || 0;
+
+            if (!targetUser) return;
+
+            const assignedPassword = customPassInput || OWNER_CONFIG.defaultCreatedAccountPassword;
+
+            const profiles = getOwnerCustomProfiles();
+            profiles[targetUser] = {
+                username: targetUser,
+                rank: targetRank,
+                role: targetRole,
+                joined: new Date().toISOString().slice(0, 10),
+                coins: targetCoins,
+                password: assignedPassword
+            };
+            saveOwnerCustomProfiles(profiles);
+
+            const store = getPlayerProgressStore();
+            if (store[targetUser]) {
+                store[targetUser].extraCoins = 0;
+                savePlayerProgressStore(store);
+            }
+
+            let db = {};
+            try {
+                db = JSON.parse(localStorage.getItem('xcubeDB')) || {};
+            } catch (err) {
+                db = {};
+            }
+            db[targetUser] = assignedPassword;
+            localStorage.setItem('xcubeDB', JSON.stringify(db));
+
+            document.getElementById('adminTargetPassword').value = '';
+            showToast(`تم حفظ حساب ${targetUser} | الباسورد: ${assignedPassword}`, 'success');
+            syncAllCoinsUI();
+        }
+
+        function ownerQuickAddMyCoins(amount) {
+            if (!isOwnerSessionActive()) return;
+            const currentUser = localStorage.getItem('xcubeCurrentUser') || OWNER_CONFIG.canonicalUsername;
+            const store = getPlayerProgressStore();
+            if (!store[currentUser]) {
+                store[currentUser] = { extraCoins: 0, pickaxeLevel: 1, blocksMined: 0 };
+            }
+            store[currentUser].extraCoins += amount;
+            savePlayerProgressStore(store);
+            showToast(`تمت إضافة +${amount} كوينز لحسابك!`, 'success');
+            syncAllCoinsUI();
+        }
+
+        function renderAdminAccountsList() {
+            const container = document.getElementById('adminAccountsList');
+            if (!container) return;
+
+            const customProfiles = getOwnerCustomProfiles();
+            const mergedMap = new Map();
+
+            mergedMap.set(OWNER_CONFIG.canonicalUsername.toLowerCase(), {
+                username: OWNER_CONFIG.canonicalUsername,
+                rank: OWNER_CONFIG.rank,
+                role: OWNER_CONFIG.role,
+                coins: getPlayerStats(OWNER_CONFIG.canonicalUsername).totalCoins
+            });
+
+            jsonAccounts.forEach((acc) => {
+                if (acc && acc.username) {
+                    mergedMap.set(acc.username.toLowerCase(), {
+                        username: acc.username,
+                        rank: acc.rank || 'عضو',
+                        role: acc.role || 'Member',
+                        coins: getPlayerStats(acc.username).totalCoins
+                    });
+                }
+            });
+
+            Object.values(customProfiles).forEach((acc) => {
+                if (acc && acc.username) {
+                    mergedMap.set(acc.username.toLowerCase(), {
+                        username: acc.username,
+                        rank: acc.rank || 'عضو',
+                        role: acc.role || 'Member',
+                        coins: getPlayerStats(acc.username).totalCoins
+                    });
+                }
+            });
+
+            container.innerHTML = Array.from(mergedMap.values()).map((acc) => {
+                const safeName = acc.username.replace(/'/g, "\\'");
+                return `
+                    <div class="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+                        <div>
+                            <strong class="text-white">${acc.username}</strong>
+                            <span class="text-purple-300 mr-2">[${acc.rank}]</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-amber-300 font-bold">${acc.coins} كوينز</span>
+                            <button type="button" onclick="fillAdminEditor('${safeName}')" class="px-2 py-1 rounded bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500 hover:text-black font-bold">
+                                تعديل
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function fillAdminEditor(username) {
+            const profile = getPlayerProfile(username);
+            document.getElementById('adminTargetUsername').value = profile.username;
+            document.getElementById('adminTargetRole').value = profile.role;
+            document.getElementById('adminTargetCoins').value = profile.coins;
+        }
+
+        function copyGeneratedAccountsJson() {
+            const customProfiles = getOwnerCustomProfiles();
+            const map = new Map();
+
+            map.set(OWNER_CONFIG.canonicalUsername.toLowerCase(), {
+                username: OWNER_CONFIG.canonicalUsername,
+                role: OWNER_CONFIG.role,
+                rank: OWNER_CONFIG.rank,
+                joined: OWNER_CONFIG.joined,
+                coins: getPlayerStats(OWNER_CONFIG.canonicalUsername).totalCoins
+            });
+
+            jsonAccounts.forEach((acc) => {
+                if (acc && acc.username) {
+                    map.set(acc.username.toLowerCase(), {
+                        username: acc.username,
+                        role: acc.role || 'Member',
+                        rank: acc.rank || 'عضو',
+                        joined: acc.joined || '2026-12-01',
+                        coins: getPlayerStats(acc.username).totalCoins
+                    });
+                }
+            });
+
+            Object.values(customProfiles).forEach((acc) => {
+                if (acc && acc.username) {
+                    map.set(acc.username.toLowerCase(), {
+                        username: acc.username,
+                        role: acc.role || 'Member',
+                        rank: acc.rank || 'عضو',
+                        joined: acc.joined || new Date().toISOString().slice(0, 10),
+                        coins: getPlayerStats(acc.username).totalCoins
+                    });
+                }
+            });
+
+            const exportObj = { accounts: Array.from(map.values()) };
+            const jsonText = JSON.stringify(exportObj, null, 2);
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(jsonText).then(() => {
+                    showToast('تم نسخ كود accounts.json المحدّث! الصقه في ملفك على GitHub', 'success');
+                }).catch(() => fallbackCopy(jsonText));
+            } else {
+                fallbackCopy(jsonText);
+            }
+        }
+
+        function selectRankForApplication(rankValue) {
+            const selectEl = document.getElementById('rankSelectInput');
+            if (selectEl) {
+                selectEl.value = rankValue;
+            }
+            const formBox = document.getElementById('rankFormBox');
+            if (formBox) {
+                formBox.scrollIntoView({ behavior: 'smooth' });
+            }
+            showToast(`تم اختيار ${rankValue} — أكمل بياناتك بالأسفل`, 'success');
+        }
+
+        async function loadJsonAccounts() {
+            try {
+                const res = await fetch('./accounts.json', { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                jsonAccounts = Array.isArray(data.accounts) ? data.accounts : [];
+                syncAllCoinsUI();
+            } catch (e) {
+                // Ignore when running offline or without accounts.json
+            }
+        }
+
+        function getPlayerProfile(username) {
+            const managed = findManagedAccount(username);
+            const stats = getPlayerStats(username);
+
+            if (managed) {
+                return {
+                    username: managed.username,
+                    rank: managed.rank || 'عضو',
+                    role: managed.role || 'Member',
+                    joined: managed.joined || '2026-12-01',
+                    coins: stats.totalCoins
+                };
+            }
+
+            if (isOwnerAlias(username)) {
+                return {
+                    username: OWNER_CONFIG.canonicalUsername,
+                    rank: OWNER_CONFIG.rank,
+                    role: OWNER_CONFIG.role,
+                    joined: OWNER_CONFIG.joined,
+                    coins: stats.totalCoins
+                };
+            }
+
+            return {
+                username,
+                rank: 'عضو جديد',
+                role: 'Member',
+                joined: new Date().toISOString().slice(0, 10),
+                coins: stats.totalCoins
+            };
+        }
+
+        function renderPlayerCard(username) {
+            const card = document.getElementById('playerProfileCard');
+            const reporterInput = document.getElementById('reporterNameInput');
+            const suggestorInput = document.getElementById('suggestorNameInput');
+            const rankApplicantInput = document.getElementById('rankPlayerNameInput');
+
+            if (!card) return;
+
+            if (!username) {
+                card.classList.add('hidden');
+                return;
+            }
+
+            const profile = getPlayerProfile(username);
+            card.classList.remove('hidden');
+            document.getElementById('profileAvatar').src = `https://mc-heads.net/avatar/${encodeURIComponent(profile.username)}/56`;
+            document.getElementById('profileUsername').textContent = profile.username;
+            document.getElementById('profileRankBadge').textContent = profile.rank;
+            document.getElementById('profileRole').textContent = profile.role;
+            document.getElementById('profileJoined').textContent = profile.joined;
+            document.getElementById('profileCoins').textContent = profile.coins;
+
+            if (reporterInput && !reporterInput.value) reporterInput.value = profile.username;
+            if (suggestorInput && !suggestorInput.value) suggestorInput.value = profile.username;
+            if (rankApplicantInput && !rankApplicantInput.value) rankApplicantInput.value = profile.username;
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toastContainer');
+            if (!container) return;
+
             const toast = document.createElement('div');
-            
             const bgColor = type === 'success' 
                 ? 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200' 
                 : 'bg-rose-950/90 border-rose-500/50 text-rose-200';
-            
             const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
 
             toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-xl border backdrop-blur-md shadow-2xl text-sm font-semibold toast-animate ${bgColor}`;
@@ -535,7 +1289,6 @@
             }, 3500);
         }
 
-        // Copy Server IP Logic
         function copyServerIP() {
             const ipValue = document.getElementById('customIpInput').value.trim();
             if (!ipValue) {
@@ -546,9 +1299,7 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(ipValue).then(() => {
                     showToast(`تم نسخ عنوان ${ipValue} بنجاح!`, 'success');
-                }).catch(() => {
-                    fallbackCopy(ipValue);
-                });
+                }).catch(() => fallbackCopy(ipValue));
             } else {
                 fallbackCopy(ipValue);
             }
@@ -564,9 +1315,11 @@
             showToast(`تم نسخ عنوان ${text} بنجاح!`, 'success');
         }
 
-        // Robust Fetch Logic for Aternos Server Status (Java & Bedrock Multi-Endpoint)
         async function fetchServerStatus() {
-            const ipInput = document.getElementById('customIpInput').value.trim();
+            const ipInputEl = document.getElementById('customIpInput');
+            if (!ipInputEl) return;
+            const ipInput = ipInputEl.value.trim();
+
             const statusIndicator = document.getElementById('statusIndicator');
             const statusText = document.getElementById('statusText');
             const playersCount = document.getElementById('playersCount');
@@ -580,7 +1333,6 @@
             let maxPlayers = 0;
             let version = "1.20.x";
 
-            // Helper to query endpoints with timeout
             const fetchWithTimeout = async (url, ms = 4000) => {
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), ms);
@@ -594,7 +1346,6 @@
                 }
             };
 
-            // 1. Try Java Status Endpoint (api.mcsrvstat.us/3/)
             let data = await fetchWithTimeout(`https://api.mcsrvstat.us/3/${ipInput}`);
             if (data && data.online) {
                 isOnline = true;
@@ -603,7 +1354,6 @@
                 version = data.version || version;
             } 
             
-            // 2. If offline, try mcstatus.io Java Endpoint
             if (!isOnline) {
                 data = await fetchWithTimeout(`https://api.mcstatus.io/v2/status/java/${ipInput}`);
                 if (data && data.online) {
@@ -614,7 +1364,6 @@
                 }
             }
 
-            // 3. If still offline, check Bedrock Edition Endpoint (api.mcsrvstat.us/bedrock/3/)
             if (!isOnline) {
                 data = await fetchWithTimeout(`https://api.mcsrvstat.us/bedrock/3/${ipInput}`);
                 if (data && data.online) {
@@ -625,19 +1374,20 @@
                 }
             }
 
-            // Update UI Based on Status
-            if (isOnline) {
-                statusIndicator.className = "w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]";
-                statusText.className = "text-xs font-bold text-emerald-400 uppercase tracking-wider";
-                statusText.innerText = "Xcube MC متصل الان (ONLINE)";
-                playersCount.innerText = `${onlinePlayers} / ${maxPlayers}`;
-                serverVersion.innerText = version;
-            } else {
-                statusIndicator.className = "w-3 h-3 rounded-full bg-rose-500";
-                statusText.className = "text-xs font-bold text-rose-400 uppercase tracking-wider";
-                statusText.innerText = "السيرفر مغلق حالياً (OFFLINE)";
-                playersCount.innerText = "0 / 0";
-                serverVersion.innerText = "غير متصل";
+            if (statusIndicator && statusText && playersCount && serverVersion) {
+                if (isOnline) {
+                    statusIndicator.className = "w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]";
+                    statusText.className = "text-xs font-bold text-emerald-400 uppercase tracking-wider";
+                    statusText.innerText = "Xcube MC متصل الان (ONLINE)";
+                    playersCount.innerText = `${onlinePlayers} / ${maxPlayers}`;
+                    serverVersion.innerText = version;
+                } else {
+                    statusIndicator.className = "w-3 h-3 rounded-full bg-rose-500";
+                    statusText.className = "text-xs font-bold text-rose-400 uppercase tracking-wider";
+                    statusText.innerText = "السيرفر مغلق حالياً (OFFLINE)";
+                    playersCount.innerText = "0 / 0";
+                    serverVersion.innerText = "غير متصل";
+                }
             }
 
             if (refreshIcon) refreshIcon.classList.remove('fa-spin');
@@ -648,54 +1398,101 @@
             fetchServerStatus();
         }
 
-        // Modal Controls
         function openLoginModal() {
-            document.getElementById('loginModal').classList.remove('hidden');
-            document.getElementById('loginModal').classList.add('flex');
+            const modal = document.getElementById('loginModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
             checkActiveUser();
         }
 
         function closeLoginModal() {
-            document.getElementById('loginModal').classList.add('hidden');
-            document.getElementById('loginModal').classList.remove('flex');
+            const modal = document.getElementById('loginModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
-        // Account Auth with LocalStorage
         function handleAuthSubmit(e) {
             e.preventDefault();
-            const user = document.getElementById('usernameInput').value.trim();
+            const rawUser = document.getElementById('usernameInput').value.trim();
             const pass = document.getElementById('passwordInput').value.trim();
 
-            if (!user || !pass) {
+            if (!rawUser || !pass) {
                 showToast("يرجى كتابة الاسم وكلمة السر", 'error');
                 return;
             }
 
-            let db = JSON.parse(localStorage.getItem('xcubeDB')) || {};
+            if (isOwnerAlias(rawUser)) {
+                if (pass === OWNER_CONFIG.password) {
+                    const ownerUser = OWNER_CONFIG.canonicalUsername;
+                    localStorage.setItem('xcubeCurrentUser', ownerUser);
+                    localStorage.setItem('xcubeIsOwnerVerified', 'true');
+                    showToast(`أهلاً بك يا صاحب الموقع (${ownerUser}) — تم تفعيل لوحة الأونر 👑`, 'success');
+                    updateAuthUI(ownerUser);
+                    syncAllCoinsUI();
+                    closeLoginModal();
+                    return;
+                } else {
+                    showToast("باسورد الأونر غير صحيح!", 'error');
+                    return;
+                }
+            }
 
-            if (db[user]) {
-                if (db[user] === pass) {
-                    localStorage.setItem('xcubeCurrentUser', user);
-                    showToast(`أهلاً بك مجدداً يا ${user} في Xcube MC!`, 'success');
-                    updateAuthUI(user);
+            localStorage.setItem('xcubeIsOwnerVerified', 'false');
+            let db = {};
+            try {
+                db = JSON.parse(localStorage.getItem('xcubeDB')) || {};
+            } catch (err) {
+                db = {};
+            }
+
+            const managedAcc = findManagedAccount(rawUser);
+
+            if (managedAcc) {
+                const canonicalName = managedAcc.username;
+                const expectedPass = db[canonicalName] || managedAcc.password || OWNER_CONFIG.defaultCreatedAccountPassword;
+
+                if (pass === expectedPass) {
+                    db[canonicalName] = expectedPass;
+                    localStorage.setItem('xcubeDB', JSON.stringify(db));
+                    localStorage.setItem('xcubeCurrentUser', canonicalName);
+                    showToast(`أهلاً بك يا ${canonicalName} [${managedAcc.rank || 'عضو'}] في Xcube MC!`, 'success');
+                    updateAuthUI(canonicalName);
+                    syncAllCoinsUI();
+                    closeLoginModal();
+                } else {
+                    showToast("كلمة السر غير صحيحة لهذا الحساب المُدار!", 'error');
+                }
+                return;
+            }
+
+            if (db[rawUser]) {
+                if (db[rawUser] === pass) {
+                    localStorage.setItem('xcubeCurrentUser', rawUser);
+                    showToast(`أهلاً بك مجدداً يا ${rawUser} في Xcube MC!`, 'success');
+                    updateAuthUI(rawUser);
+                    syncAllCoinsUI();
                     closeLoginModal();
                 } else {
                     showToast("كلمة السر غير صحيحة!", 'error');
                 }
             } else {
-                db[user] = pass;
+                db[rawUser] = pass;
                 localStorage.setItem('xcubeDB', JSON.stringify(db));
-                localStorage.setItem('xcubeCurrentUser', user);
-                showToast("تم إنشاء حسابك وتسجيل الدخول بنجاح!", 'success');
-                updateAuthUI(user);
+                localStorage.setItem('xcubeCurrentUser', rawUser);
+                showToast("تم إنشاء حسابك الشخصي وتسجيل الدخول بنجاح!", 'success');
+                updateAuthUI(rawUser);
+                syncAllCoinsUI();
                 closeLoginModal();
             }
         }
 
         function updateAuthUI(username) {
             const authBtnText = document.getElementById('authBtnText');
+            if (!authBtnText) return;
             if (username) {
-                authBtnText.innerText = username;
+                authBtnText.innerText = isOwnerSessionActive() ? `${username} 👑` : username;
             } else {
                 authBtnText.innerText = "تسجيل الدخول";
             }
@@ -704,6 +1501,7 @@
         function checkActiveUser() {
             const currentUser = localStorage.getItem('xcubeCurrentUser');
             const logoutSection = document.getElementById('logoutSection');
+            if (!logoutSection) return;
             if (currentUser) {
                 logoutSection.classList.remove('hidden');
                 document.getElementById('usernameInput').value = currentUser;
@@ -714,29 +1512,36 @@
 
         function logoutUser() {
             localStorage.removeItem('xcubeCurrentUser');
+            localStorage.removeItem('xcubeIsOwnerVerified');
             updateAuthUI(null);
+            renderPlayerCard(null);
             document.getElementById('usernameInput').value = '';
             document.getElementById('passwordInput').value = '';
             checkActiveUser();
+            syncAllCoinsUI();
             showToast("تم تسجيل الخروج بنجاح", 'success');
             closeLoginModal();
         }
 
         function handleFormSubmit(e) {
-            showToast("تم استلام طلبك وجاري إرساله...", 'success');
+            showToast("تم استلام طلبك وجاري إرساله إلى الجيميل...", 'success');
         }
 
-        // On Load Init
-        window.onload = function() {
+        window.addEventListener('DOMContentLoaded', () => {
             fetchServerStatus();
+            updateOreUI();
+            loadJsonAccounts();
             const currentUser = localStorage.getItem('xcubeCurrentUser');
             if (currentUser) {
                 updateAuthUI(currentUser);
             }
+            syncAllCoinsUI();
 
-            // Input change listener for live IP checks
-            document.getElementById('customIpInput').addEventListener('change', fetchServerStatus);
-        };
+            const ipInput = document.getElementById('customIpInput');
+            if (ipInput) {
+                ipInput.addEventListener('change', fetchServerStatus);
+            }
+        });
     </script>
 </body>
 </html>

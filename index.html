@@ -127,22 +127,27 @@
                 </div>
             </a>
 
-            <nav class="hidden lg:flex items-center gap-6 font-semibold text-sm">
+            <nav class="hidden lg:flex items-center gap-5 font-semibold text-sm">
                 <a href="#hero" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-1.5"><i class="fa-solid fa-house text-xs"></i> الرئيسية</a>
                 <a href="#minigame" class="text-gray-300 hover:text-accentGold transition-colors flex items-center gap-1.5"><i class="fa-solid fa-gem text-xs"></i> لعبة التعدين</a>
                 <a href="#ranks" class="text-gray-300 hover:text-accentPurple transition-colors flex items-center gap-1.5"><i class="fa-solid fa-crown text-xs"></i> الرتب</a>
+                <a href="#roadmap" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-1.5"><i class="fa-solid fa-calendar-days text-xs"></i> خطة الفتح</a>
                 <a href="#rules" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-1.5"><i class="fa-solid fa-book-bookmark text-xs"></i> القوانين</a>
-                <a href="#punishments" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-1.5"><i class="fa-solid fa-gavel text-xs"></i> العقوبات</a>
                 <a href="#forms" class="text-gray-300 hover:text-accentNeon transition-colors flex items-center gap-1.5"><i class="fa-solid fa-paper-plane text-xs"></i> التواصل</a>
             </nav>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2.5">
+                <a href="https://theelder105.github.io/MyServer-Dashboard/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-extrabold text-black transition-all duration-200 bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 rounded-xl shadow-gold-glow hover:scale-105 active:scale-95">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Early Access</span>
+                </a>
+
                 <div id="headerCoinsPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-extrabold">
                     <i class="fa-solid fa-coins"></i>
                     <span id="headerCoinsCount">0</span>
                 </div>
 
-                <button id="authBtn" onclick="openLoginModal()" class="relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 bg-gradient-to-r from-accentPurple to-indigo-600 rounded-xl hover:shadow-purple-glow hover:scale-105 active:scale-95">
+                <button id="authBtn" type="button" onclick="openLoginModal()" class="relative inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 bg-gradient-to-r from-accentPurple to-indigo-600 rounded-xl hover:shadow-purple-glow hover:scale-105 active:scale-95">
                     <i class="fa-solid fa-user-astronaut ml-2"></i>
                     <span id="authBtnText">تسجيل الدخول</span>
                 </button>
@@ -202,7 +207,7 @@
                         <a href="#minigame" class="text-xs px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/30 text-amber-300 font-bold transition">
                             اجمع عملات ⛏️
                         </a>
-                        <button onclick="openLoginModal()" class="text-xs px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 font-bold transition">
+                        <button type="button" onclick="openLoginModal()" class="text-xs px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 font-bold transition">
                             حسابي
                         </button>
                     </div>
@@ -222,7 +227,7 @@
                         </div>
                     </div>
 
-                    <button onclick="refreshStatus()" class="text-xs text-gray-400 hover:text-accentNeon transition-colors flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                    <button type="button" onclick="refreshStatus()" class="text-xs text-gray-400 hover:text-accentNeon transition-colors flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
                         <i class="fa-solid fa-rotate-right" id="refreshIcon"></i> تحديث الحالة
                     </button>
                 </div>
@@ -233,14 +238,17 @@
                         <input type="text" id="customIpInput" value="XcubeMc.aternos.me:32455" class="w-full pr-9 pl-4 py-3 rounded-xl glass-input text-sm font-outfit text-accentNeon font-bold tracking-wide" placeholder="أدخل عنوان السيرفر">
                     </div>
 
-                    <button onclick="copyServerIP()" class="w-full sm:w-auto whitespace-nowrap flex items-center justify-center gap-2 bg-gradient-to-r from-accentNeon to-blue-600 text-black font-extrabold px-6 py-3 rounded-xl shadow-neon-glow hover:scale-105 active:scale-95 transition-all group">
+                    <button type="button" onclick="copyServerIP()" class="w-full sm:w-auto whitespace-nowrap flex items-center justify-center gap-2 bg-gradient-to-r from-accentNeon to-blue-600 text-black font-extrabold px-6 py-3 rounded-xl shadow-neon-glow hover:scale-105 active:scale-95 transition-all group">
                         <i class="fa-solid fa-copy text-base group-hover:rotate-12 transition-transform"></i>
                         <span>نسخ الـ IP</span>
                     </button>
                 </div>
             </div>
 
-            <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://theelder105.github.io/MyServer-Dashboard/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 hover:bg-amber-500 hover:text-black transition-all text-sm font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> بوابة Early Access
+                </a>
                 <a href="https://discord.gg" target="_blank" class="px-5 py-2.5 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-600 hover:text-white transition-all text-sm font-bold flex items-center gap-2">
                     <i class="fa-brands fa-discord text-base"></i> سيرفر الديسكورد
                 </a>
@@ -262,7 +270,7 @@
                         الباسورد الافتراضي لأي حساب تنشئه هنا: <strong class="text-accentNeon">Xcube1234</strong> — وتقدر تنسخ كود <code class="text-accentNeon">accounts.json</code> المحدّث لرفعه على GitHub.
                     </p>
                 </div>
-                <button onclick="copyGeneratedAccountsJson()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-extrabold text-xs hover:opacity-95 transition flex items-center gap-2">
+                <button type="button" onclick="copyGeneratedAccountsJson()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-extrabold text-xs hover:opacity-95 transition flex items-center gap-2">
                     <i class="fa-solid fa-file-code"></i> نسخ كود accounts.json المحدّث
                 </button>
             </div>
@@ -402,45 +410,6 @@
         </div>
     </section>
 
-    <section id="features" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">لماذا تختار <span class="text-accentNeon">XCUBE MC</span>؟</h2>
-            <p class="text-gray-400 text-sm sm:text-base">مميزات فريدة تم تصميمها خصيصاً لتوفير أفضل تجربة لعب متكاملة بدون لاج</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="glass-panel p-6 relative overflow-hidden group">
-                <div class="w-14 h-14 rounded-2xl bg-accentNeon/10 border border-accentNeon/30 flex items-center justify-center text-accentNeon text-2xl mb-5 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-2">حماية الأراضي والتنزيلات</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    نظام حماية متقدم يسمح لك بتحديد أراضيك ومنع السرقة أو التخريب مع التحكم الكامل وصلاحيات الأعضاء.
-                </p>
-            </div>
-
-            <div class="glass-panel p-6 relative overflow-hidden group">
-                <div class="w-14 h-14 rounded-2xl bg-accentPurple/10 border border-accentPurple/30 flex items-center justify-center text-accentPurple text-2xl mb-5 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-crown"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-2">رتب ومهمات أسطورية</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    تقدم في سيرفر Xcube MC وافتح رتب الملوك والفرسان، واستمتع بمكافآت يومية وتحديات متجددة.
-                </p>
-            </div>
-
-            <div class="glass-panel p-6 relative overflow-hidden group">
-                <div class="w-14 h-14 rounded-2xl bg-accentGreen/10 border border-accentGreen/30 flex items-center justify-center text-accentGreen text-2xl mb-5 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-coins"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-2">اقتصاد ومزادات حية</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    نظام تجاري كامل يتضمن مزادات بين اللاعبين، متاجر فرعية، وإمكانية بيع وشراء الموارد بأمان.
-                </p>
-            </div>
-        </div>
-    </section>
-
     <section id="ranks" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
             <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">رتب <span class="text-accentPurple">XCUBE MC</span> والتقديم عليها</h2>
@@ -552,6 +521,173 @@
                     <i class="fa-solid fa-paper-plane ml-2"></i> إرسال طلب الرتبة للإدارة
                 </button>
             </form>
+        </div>
+    </section>
+
+    <section id="roadmap" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="glass-panel p-6 sm:p-8 border-accentNeon/30">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8 border-b border-white/10 pb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
+                        <i class="fa-solid fa-rocket text-accentNeon"></i> مواعيد الفتح ولستة تجهيز Xcube MC
+                    </h2>
+                    <p class="text-gray-400 text-sm mt-1">
+                        مواعيد الإيرلي أكسيس والفتح الرسمي ولستة المهام — التعليم والتعديل للأونر فقط
+                    </p>
+                </div>
+                <span id="roadmapLockBadge" class="px-4 py-1.5 rounded-lg bg-white/5 text-gray-300 border border-white/10 text-xs font-bold">
+                    <i class="fa-solid fa-lock ml-1"></i> وضع العرض فقط
+                </span>
+            </div>
+
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+                <div class="hidden md:block absolute top-1/2 left-10 right-10 h-1 -translate-y-1/2 bg-gradient-to-l from-accentNeon via-accentPurple to-accentGold rounded-full opacity-40"></div>
+
+                <div class="relative z-10 w-full md:w-1/3 bg-black/50 border border-emerald-500/40 rounded-2xl p-4 text-center">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-lg mb-2">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <div class="text-xs font-bold text-emerald-400">المرحلة الحالية</div>
+                    <div class="text-base font-extrabold text-white">تجربة البيتا (Beta)</div>
+                    <div class="text-[11px] text-gray-400 mt-1">للأصحاب — جاري التظبيط</div>
+                </div>
+
+                <div class="relative z-10 w-full md:w-1/3 bg-black/50 border border-amber-500/50 rounded-2xl p-4 text-center shadow-gold-glow">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 text-lg mb-2">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="text-xs font-bold text-amber-400">المرحلة القادمة</div>
+                    <div class="text-base font-extrabold text-white">الإيرلي أكسيس (Early Access)</div>
+                    <div id="timelineEarlyDate" class="text-xs text-amber-200 font-bold font-outfit mt-1">2027-01-15</div>
+                </div>
+
+                <div class="relative z-10 w-full md:w-1/3 bg-black/50 border border-accentNeon/50 rounded-2xl p-4 text-center shadow-neon-glow">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-accentNeon text-lg mb-2">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div class="text-xs font-bold text-accentNeon">الهدف النهائي</div>
+                    <div class="text-base font-extrabold text-white">الفتح الرسمي (Official)</div>
+                    <div id="timelineOfficialDate" class="text-xs text-cyan-200 font-bold font-outfit mt-1">2027-02-15</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-black/40 border border-amber-500/30 rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            EARLY ACCESS
+                        </span>
+                        <span id="earlyDateLabel" class="text-sm font-extrabold text-amber-300 font-outfit">2027-01-15</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-slate-900/80 border border-amber-500/20 rounded-xl p-2.5">
+                            <div id="ea-days" class="text-xl font-black text-amber-300 font-outfit">--</div>
+                            <div class="text-[10px] text-gray-400">يوم</div>
+                        </div>
+                        <div class="bg-slate-900/80 border border-amber-500/20 rounded-xl p-2.5">
+                            <div id="ea-hours" class="text-xl font-black text-amber-300 font-outfit">--</div>
+                            <div class="text-[10px] text-gray-400">ساعة</div>
+                        </div>
+                        <div class="bg-slate-900/80 border border-amber-500/20 rounded-xl p-2.5">
+                            <div id="ea-mins" class="text-xl font-black text-amber-300 font-outfit">--</div>
+                            <div class="text-[10px] text-gray-400">دقيقة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-black/40 border border-accentNeon/30 rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/15 text-accentNeon border border-accentNeon/30">
+                            OFFICIAL RELEASE
+                        </span>
+                        <span id="officialDateLabel" class="text-sm font-extrabold text-accentNeon font-outfit">2027-02-15</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-slate-900/80 border border-accentNeon/20 rounded-xl p-2.5">
+                            <div id="of-days" class="text-xl font-black text-accentNeon font-outfit">--</div>
+                            <div class="text-[10px] text-gray-400">يوم</div>
+                        </div>
+                        <div class="bg-slate-900/80 border border-accentNeon/20 rounded-xl p-2.5">
+                            <div id="of-hours" class="text-xl font-black text-accentNeon font-outfit">--</div>
+                            <div class="text-[10px] text-gray-400">ساعة</div>
+                        </div>
+                        <div class="bg-slate-900/80 border border-accentNeon/20 rounded-xl p-2.5">
+                            <div id="of-mins" class="text-xl font-black text-accentNeon font-outfit">--</div>
+                            <div class="text-[10px] text-gray-400">دقيقة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ownerDateEditor" class="hidden bg-black/40 border border-amber-400/40 rounded-2xl p-4 mb-8">
+                <h3 class="text-xs font-extrabold text-amber-300 mb-3">تعديل مواعيد الفتح (للأونر فقط)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[11px] text-gray-400 mb-1">تاريخ الإيرلي أكسيس</label>
+                        <input type="date" id="eaDateInput" class="w-full px-3 py-2 rounded-xl glass-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-gray-400 mb-1">تاريخ الفتح الرسمي</label>
+                        <input type="date" id="ofDateInput" class="w-full px-3 py-2 rounded-xl glass-input text-sm">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="button" onclick="saveLaunchDates()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-extrabold text-xs hover:opacity-95 transition">
+                            حفظ المواعيد الجديدة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-black/30 border border-white/10 rounded-2xl p-5 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-accentGreen"></i> لستة تجهيز السيرفر
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-0.5">أنت الوحيد (الأونر) اللي تقدر تعلّم صح أو تضيف أو تحذف مهام</p>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-xs text-gray-400">نسبة الجاهزية: </span>
+                        <strong id="progressPercentText" class="text-lg font-black gradient-text font-outfit">0%</strong>
+                    </div>
+                </div>
+
+                <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-white/10">
+                    <div id="progressBarFill" class="h-full bg-gradient-to-r from-accentNeon via-accentPurple to-accentGreen transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <div id="ownerAddTaskBar" class="hidden flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="newTaskInput" placeholder="اكتب مهمة جديدة..." class="flex-1 px-4 py-2.5 rounded-xl glass-input text-sm">
+                    <button type="button" onclick="addRoadmapTask()" class="px-6 py-2.5 rounded-xl bg-accentGreen text-black font-extrabold text-sm hover:opacity-90 transition">
+                        إضافة مهمة
+                    </button>
+                </div>
+
+                <div id="roadmapTasksList" class="space-y-2.5"></div>
+            </div>
+        </div>
+
+        <div id="ownerSyncBox" class="hidden glass-panel p-5 border-accentNeon/40 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-sm font-extrabold text-accentNeon flex items-center gap-2">
+                        <i class="fa-solid fa-rotate"></i> مزامنة المواعيد ولستة المهام
+                    </h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">
+                        انسخ الكود لحفظه في <code class="text-cyan-300">roadmap-sync.json</code> على GitHub ليظهر للجميع، أو الصقه على جهاز آخر واضغط "تطبيق المزامنة"
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="exportRoadmapSyncCode()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-accentNeon to-blue-600 text-black font-extrabold text-xs hover:opacity-95 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-copy"></i> نسخ كود المزامنة
+                    </button>
+                    <button type="button" onclick="applyRoadmapSyncCode()" class="px-3.5 py-2 rounded-xl bg-accentGreen text-black font-extrabold text-xs hover:opacity-95 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> تطبيق المزامنة
+                    </button>
+                </div>
+            </div>
+
+            <textarea id="roadmapSyncTextarea" rows="4" placeholder='اضغط "نسخ كود المزامنة" لتوليد الكود، أو الصق كود مزامنة هنا واضغط "تطبيق المزامنة"...' class="w-full p-3 rounded-xl glass-input text-xs font-mono text-cyan-200"></textarea>
         </div>
     </section>
 
@@ -810,6 +946,17 @@
             defaultCoins: 9999
         };
 
+        const DEFAULT_ROADMAP = {
+            earlyAccessDate: '2027-01-15',
+            officialReleaseDate: '2027-02-15',
+            tasks: [
+                { id: 1, title: 'إصلاح مشاكل اللاج والفصل في مرحلة البيتا', done: false },
+                { id: 2, title: 'تجهيز نظام حماية الأراضي والرتب', done: false },
+                { id: 3, title: 'تجربة السيرفر مع الأصحاب قبل الإيرلي أكسيس', done: false },
+                { id: 4, title: 'الاستعداد للفتح الرسمي للجمهور', done: false }
+            ]
+        };
+
         let jsonAccounts = [];
 
         function isOwnerAlias(name) {
@@ -846,6 +993,224 @@
             return jsonMatch || null;
         }
 
+        // Roadmap & Sync
+        function getRoadmapData() {
+            try {
+                const raw = JSON.parse(localStorage.getItem('xcubeRoadmapData'));
+                if (raw && Array.isArray(raw.tasks)) return raw;
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_ROADMAP));
+        }
+
+        function saveRoadmapData(data) {
+            localStorage.setItem('xcubeRoadmapData', JSON.stringify(data));
+        }
+
+        function updateCountdown(targetDateStr, prefix) {
+            const target = new Date(targetDateStr + 'T18:00:00').getTime();
+            const diff = Math.max(0, target - Date.now());
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+            const dEl = document.getElementById(`${prefix}-days`);
+            const hEl = document.getElementById(`${prefix}-hours`);
+            const mEl = document.getElementById(`${prefix}-mins`);
+            if (dEl) dEl.textContent = days;
+            if (hEl) hEl.textContent = hours;
+            if (mEl) mEl.textContent = mins;
+        }
+
+        function toggleRoadmapTask(taskId) {
+            if (!isOwnerSessionActive()) {
+                showToast('التعليم متاح للأونر فقط!', 'error');
+                return;
+            }
+            const data = getRoadmapData();
+            const task = data.tasks.find((t) => t.id === taskId);
+            if (task) {
+                task.done = !task.done;
+                saveRoadmapData(data);
+                renderRoadmapSection();
+            }
+        }
+
+        function addRoadmapTask() {
+            if (!isOwnerSessionActive()) {
+                showToast('إضافة المهام متاحة للأونر فقط!', 'error');
+                return;
+            }
+            const input = document.getElementById('newTaskInput');
+            const title = input ? input.value.trim() : '';
+            if (!title) return;
+            const data = getRoadmapData();
+            data.tasks.push({ id: Date.now(), title, done: false });
+            saveRoadmapData(data);
+            input.value = '';
+            renderRoadmapSection();
+            showToast('تمت إضافة المهمة', 'success');
+        }
+
+        function deleteRoadmapTask(taskId) {
+            if (!isOwnerSessionActive()) {
+                showToast('حذف المهام متاح للأونر فقط!', 'error');
+                return;
+            }
+            const data = getRoadmapData();
+            data.tasks = data.tasks.filter((t) => t.id !== taskId);
+            saveRoadmapData(data);
+            renderRoadmapSection();
+        }
+
+        function saveLaunchDates() {
+            if (!isOwnerSessionActive()) {
+                showToast('تعديل المواعيد متاح للأونر فقط!', 'error');
+                return;
+            }
+            const ea = document.getElementById('eaDateInput').value;
+            const of = document.getElementById('ofDateInput').value;
+            const data = getRoadmapData();
+            if (ea) data.earlyAccessDate = ea;
+            if (of) data.officialReleaseDate = of;
+            saveRoadmapData(data);
+            renderRoadmapSection();
+            showToast('تم تحديث المواعيد', 'success');
+        }
+
+        function exportRoadmapSyncCode() {
+            if (!isOwnerSessionActive()) {
+                showToast('المزامنة متاحة للأونر فقط!', 'error');
+                return;
+            }
+            const data = getRoadmapData();
+            const payload = JSON.stringify({
+                updatedAt: new Date().toISOString(),
+                earlyAccessDate: data.earlyAccessDate,
+                officialReleaseDate: data.officialReleaseDate,
+                tasks: data.tasks
+            }, null, 2);
+
+            const area = document.getElementById('roadmapSyncTextarea');
+            if (area) area.value = payload;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(payload)
+                    .then(() => showToast('تم نسخ كود المزامنة!', 'success'))
+                    .catch(() => fallbackCopy(payload));
+            } else {
+                fallbackCopy(payload);
+            }
+        }
+
+        function applyRoadmapSyncCode() {
+            if (!isOwnerSessionActive()) {
+                showToast('تطبيق المزامنة متاح للأونر فقط!', 'error');
+                return;
+            }
+            const area = document.getElementById('roadmapSyncTextarea');
+            if (!area || !area.value.trim()) {
+                showToast('الصق كود المزامنة أولاً', 'error');
+                return;
+            }
+            try {
+                const parsed = JSON.parse(area.value.trim());
+                if (!parsed || !Array.isArray(parsed.tasks)) {
+                    showToast('صيغة الكود غير صحيحة', 'error');
+                    return;
+                }
+                const current = getRoadmapData();
+                saveRoadmapData({
+                    earlyAccessDate: parsed.earlyAccessDate || current.earlyAccessDate,
+                    officialReleaseDate: parsed.officialReleaseDate || current.officialReleaseDate,
+                    tasks: parsed.tasks.map((t, idx) => ({
+                        id: t.id || (Date.now() + idx),
+                        title: String(t.title || '').trim(),
+                        done: Boolean(t.done)
+                    })).filter((t) => t.title.length > 0)
+                });
+                renderRoadmapSection();
+                showToast('تمت مزامنة المواعيد واللستة بنجاح!', 'success');
+            } catch (e) {
+                showToast('تأكد أن الكود بصيغة JSON صحيحة', 'error');
+            }
+        }
+
+        async function loadRemoteRoadmapSync() {
+            try {
+                const res = await fetch('./roadmap-sync.json', { cache: 'no-store' });
+                if (!res.ok) return;
+                const remote = await res.json();
+                if (remote && Array.isArray(remote.tasks) && !localStorage.getItem('xcubeRoadmapData')) {
+                    saveRoadmapData({
+                        earlyAccessDate: remote.earlyAccessDate || DEFAULT_ROADMAP.earlyAccessDate,
+                        officialReleaseDate: remote.officialReleaseDate || DEFAULT_ROADMAP.officialReleaseDate,
+                        tasks: remote.tasks
+                    });
+                    renderRoadmapSection();
+                }
+            } catch (e) {}
+        }
+
+        function renderRoadmapSection() {
+            const listEl = document.getElementById('roadmapTasksList');
+            if (!listEl) return;
+
+            const data = getRoadmapData();
+            const ownerActive = isOwnerSessionActive();
+
+            document.getElementById('earlyDateLabel').textContent = data.earlyAccessDate;
+            document.getElementById('officialDateLabel').textContent = data.officialReleaseDate;
+            document.getElementById('timelineEarlyDate').textContent = data.earlyAccessDate;
+            document.getElementById('timelineOfficialDate').textContent = data.officialReleaseDate;
+            updateCountdown(data.earlyAccessDate, 'ea');
+            updateCountdown(data.officialReleaseDate, 'of');
+
+            const badge = document.getElementById('roadmapLockBadge');
+            const dateEditor = document.getElementById('ownerDateEditor');
+            const addBar = document.getElementById('ownerAddTaskBar');
+            const syncBox = document.getElementById('ownerSyncBox');
+
+            if (ownerActive) {
+                badge.className = 'px-4 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold';
+                badge.innerHTML = '<i class="fa-solid fa-unlock ml-1"></i> وضع الأونر مفعّل';
+                dateEditor.classList.remove('hidden');
+                addBar.classList.remove('hidden');
+                syncBox.classList.remove('hidden');
+                document.getElementById('eaDateInput').value = data.earlyAccessDate;
+                document.getElementById('ofDateInput').value = data.officialReleaseDate;
+            } else {
+                badge.className = 'px-4 py-1.5 rounded-lg bg-white/5 text-gray-300 border border-white/10 text-xs font-bold';
+                badge.innerHTML = '<i class="fa-solid fa-lock ml-1"></i> وضع العرض فقط';
+                dateEditor.classList.add('hidden');
+                addBar.classList.add('hidden');
+                syncBox.classList.add('hidden');
+            }
+
+            const total = data.tasks.length;
+            const doneCount = data.tasks.filter((t) => t.done).length;
+            const percent = total ? Math.round((doneCount / total) * 100) : 0;
+            document.getElementById('progressPercentText').textContent = `${percent}%`;
+            document.getElementById('progressBarFill').style.width = `${percent}%`;
+
+            listEl.innerHTML = data.tasks.map((task) => `
+                <div onclick="toggleRoadmapTask(${task.id})" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border transition ${task.done ? 'bg-emerald-950/30 border-emerald-500/30' : 'bg-slate-900/70 border-white/10'} ${ownerActive ? 'cursor-pointer hover:border-accentNeon/50' : 'cursor-default'}">
+                    <div class="flex items-center gap-3">
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center ${task.done ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-400/40' : 'bg-white/5 text-gray-400 border border-white/10'}">
+                            <i class="fa-solid ${task.done ? 'fa-check' : 'fa-circle-dot'} text-xs"></i>
+                        </div>
+                        <span class="text-sm font-bold ${task.done ? 'line-through text-gray-400' : 'text-white'}">${task.title}</span>
+                    </div>
+                    <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${task.done ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">
+                            ${task.done ? 'مكتمل ✓' : 'قيد التنفيذ'}
+                        </span>
+                        ${ownerActive ? `<button type="button" onclick="deleteRoadmapTask(${task.id})" class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-400 hover:bg-rose-500 hover:text-white transition"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Mining Mini-Game
         const ores = [
             { name: 'بلوكة فحم', reward: 5, maxHp: 2, badge: 'bg-slate-500/20 text-slate-300 border-slate-500/30', grad: 'from-slate-600 via-slate-800 to-black', icon: 'fa-cube' },
             { name: 'بلوكة ذهب', reward: 10, maxHp: 3, badge: 'bg-amber-500/20 text-amber-300 border-amber-500/30', grad: 'from-amber-400 via-yellow-600 to-orange-800', icon: 'fa-coins' },
@@ -914,7 +1279,6 @@
             const icon = document.getElementById('mineBlockIcon');
             const hpText = document.getElementById('blockHpText');
             const hpBar = document.getElementById('blockHpBar');
-
             if (!badge || !btn || !icon || !hpText || !hpBar) return;
 
             badge.className = `px-3 py-1 rounded-full text-xs font-bold border mb-4 ${currentOre.badge}`;
@@ -995,6 +1359,7 @@
                 renderPlayerCard(loggedUser);
             }
             updateOwnerDashboardVisibility();
+            renderRoadmapSection();
         }
 
         function updateOwnerDashboardVisibility() {
@@ -1176,7 +1541,7 @@
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(jsonText).then(() => {
-                    showToast('تم نسخ كود accounts.json المحدّث! الصقه في ملفك على GitHub', 'success');
+                    showToast('تم نسخ كود accounts.json المحدّث!', 'success');
                 }).catch(() => fallbackCopy(jsonText));
             } else {
                 fallbackCopy(jsonText);
@@ -1202,9 +1567,7 @@
                 const data = await res.json();
                 jsonAccounts = Array.isArray(data.accounts) ? data.accounts : [];
                 syncAllCoinsUI();
-            } catch (e) {
-                // Ignore when running offline or without accounts.json
-            }
+            } catch (e) {}
         }
 
         function getPlayerProfile(username) {
@@ -1245,7 +1608,6 @@
             const reporterInput = document.getElementById('reporterNameInput');
             const suggestorInput = document.getElementById('suggestorNameInput');
             const rankApplicantInput = document.getElementById('rankPlayerNameInput');
-
             if (!card) return;
 
             if (!username) {
@@ -1312,7 +1674,7 @@
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showToast(`تم نسخ عنوان ${text} بنجاح!`, 'success');
+            showToast("تم النسخ بنجاح!", 'success');
         }
 
         async function fetchServerStatus() {
@@ -1428,7 +1790,7 @@
                     const ownerUser = OWNER_CONFIG.canonicalUsername;
                     localStorage.setItem('xcubeCurrentUser', ownerUser);
                     localStorage.setItem('xcubeIsOwnerVerified', 'true');
-                    showToast(`أهلاً بك يا صاحب الموقع (${ownerUser}) — تم تفعيل لوحة الأونر 👑`, 'success');
+                    showToast(`أهلاً بك يا صاحب الموقع (${ownerUser}) — تم تفعيل وضع الأونر 👑`, 'success');
                     updateAuthUI(ownerUser);
                     syncAllCoinsUI();
                     closeLoginModal();
@@ -1531,6 +1893,7 @@
             fetchServerStatus();
             updateOreUI();
             loadJsonAccounts();
+            loadRemoteRoadmapSync();
             const currentUser = localStorage.getItem('xcubeCurrentUser');
             if (currentUser) {
                 updateAuthUI(currentUser);
@@ -1541,6 +1904,12 @@
             if (ipInput) {
                 ipInput.addEventListener('change', fetchServerStatus);
             }
+
+            setInterval(() => {
+                const data = getRoadmapData();
+                updateCountdown(data.earlyAccessDate, 'ea');
+                updateCountdown(data.officialReleaseDate, 'of');
+            }, 60000);
         });
     </script>
 </body>
